@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UPSC CSE NCERT Syllabus &amp; Test Series Tracker</title>
+  <style>
+    /* ==================== 1. DESIGN TOKENS & THEMES ==================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --input-border: #cbd5e1;
+      --input-placeholder: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --success-text: #065f46;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --warning-text: #92400e;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --danger-text: #991b1b;
+      --info: #0ea5e9;
+      --info-soft: #f0f9ff;
+      --info-text: #075985;
+      /* Subject Colors */
+      --geo: #4f46e5;
+      --geo-soft: rgba(79, 70, 229, 0.14);
+      --geo-text: #3730a3;
+      --pol: #7c3aed;
+      --pol-soft: rgba(124, 58, 237, 0.14);
+      --pol-text: #5b21b6;
+      --eco: #059669;
+      --eco-soft: rgba(5, 150, 105, 0.14);
+      --eco-text: #065f46;
+      --his: #d97706;
+      --his-soft: rgba(217, 119, 6, 0.14);
+      --his-text: #92400e;
+
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --sidebar-hover: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --sidebar-w: 244px;
+      --bottom-nav-h: 64px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --input-bg: #0f172a;
+      --input-text: #f1f5f9;
+      --input-border: #334155;
+      --input-placeholder: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-text: #c7d2fe;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-text: #6ee7b7;
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-text: #fcd34d;
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --danger-text: #fda4af;
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.16);
+      --info-text: #7dd3fc;
+
+      --geo: #6366f1;
+      --geo-soft: rgba(99, 102, 241, 0.18);
+      --geo-text: #c7d2fe;
+      --pol: #8b5cf6;
+      --pol-soft: rgba(139, 92, 246, 0.18);
+      --pol-text: #ddd6fe;
+      --eco: #10b981;
+      --eco-soft: rgba(16, 185, 129, 0.18);
+      --eco-text: #6ee7b7;
+      --his: #f59e0b;
+      --his-soft: rgba(245, 158, 11, 0.18);
+      --his-text: #fcd34d;
+
+      --sidebar-bg: #090e1a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==================== 2. RESET & MOBILE-FIRST SHELL ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    svg { display: block; flex-shrink: 0; pointer-events: none; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      background-color: var(--input-bg);
+      color: var(--input-text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input::placeholder, textarea::placeholder { color: var(--input-placeholder); opacity: 1; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    input[type="checkbox"] { width: 16px; height: 16px; padding: 0; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    textarea { resize: vertical; }
+
+    .app-shell { display: block; width: 100%; min-height: 100vh; }
+    .sidebar { display: none !important; }
+    .main-col { display: block; width: 100%; min-width: 0; }
+    .main-content { width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px 14px 115px 14px; }
+
+    /* ==================== 3. STICKY HEADER & SYNC PILL ==================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .header-title { font-size: 15.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .sync-pill.cloud { background: var(--success-soft); color: var(--success-text); border-color: rgba(16,185,129,0.3); }
+    .sync-pill.saving { background: var(--info-soft); color: var(--info-text); border-color: rgba(56,189,248,0.35); }
+    .sync-pill.local { background: var(--warning-soft); color: var(--warning-text); border-color: rgba(245,158,11,0.35); }
+    .sync-pill.error { background: var(--danger-soft); color: var(--danger-text); border-color: rgba(244,63,94,0.35); }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .sync-pill.saving .sync-dot { animation: syncPulse 1s infinite ease-in-out; }
+    @keyframes syncPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+    /* ==================== 4. MOBILE BOTTOM NAV ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: var(--bottom-nav-h);
+      z-index: 100;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .bottom-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 2px;
+    }
+    .bottom-nav-btn.active { color: var(--primary); font-weight: 700; }
+    .bottom-nav-dot {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 18px);
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== 5. SUBJECT SWITCHER PILLS ==================== */
+    .subject-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; width: 100%; scrollbar-width: none; margin-bottom: 12px; }
+    .subject-bar::-webkit-scrollbar { display: none; }
+    .subj-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .subj-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .subj-pill.active[data-subj="all"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .subj-pill.active[data-subj="geography"] { background: var(--geo); border-color: var(--geo); color: #fff; }
+    .subj-pill.active[data-subj="polity"] { background: var(--pol); border-color: var(--pol); color: #fff; }
+    .subj-pill.active[data-subj="economics"] { background: var(--eco); border-color: var(--eco); color: #fff; }
+    .subj-pill.active[data-subj="history"] { background: var(--his); border-color: var(--his); color: #fff; }
+    .subj-pill.active .subj-dot { background: #fff !important; }
+
+    /* ==================== 6. BUTTONS, BADGES & CARDS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .btn-xs { padding: 5px 8px; font-size: 11.5px; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-text); }
+    .btn-success-soft { background: var(--success-soft); color: var(--success-text); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .icon-btn-sm { width: 30px; height: 30px; }
+    .icon-btn-danger { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.25); color: var(--danger-text); }
+    .icon-btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-success { background: var(--success-soft); color: var(--success-text); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning-text); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
+    .badge-info { background: var(--info-soft); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-geo { background: var(--geo-soft); color: var(--geo-text); }
+    .badge-pol { background: var(--pol-soft); color: var(--pol-text); }
+    .badge-eco { background: var(--eco-soft); color: var(--eco-text); }
+    .badge-his { background: var(--his-soft); color: var(--his-text); }
+
+    .view-section { display: none; flex-direction: column; gap: 13px; width: 100%; }
+    .view-section.active { display: flex; }
+
+    .card { width: 100%; max-width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ==================== 7. SYNC BANNER, CUTOFF & KPI ==================== */
+    .sync-banner {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sync-btn-row { display: flex; gap: 8px; width: 100%; }
+    .sync-btn-row .btn { flex: 1; }
+
+    .cutoff-bar {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cutoff-input-wrap { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius-full); padding: 4px 10px; }
+    .cutoff-input { width: 52px !important; padding: 3px 6px !important; text-align: center; font-weight: 800; color: var(--primary) !important; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-icon { width: 28px; height: 28px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kpi-val { font-size: 21px; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+    .progress-track { width: 100%; height: 6px; background: var(--surface-alt); border-radius: var(--radius-full); overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: var(--radius-full); transition: width 0.25s; }
+
+    .subj-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+    .subj-sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; }
+    .subj-sum-card:hover { border-color: var(--primary); }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
+    .chart-box { width: 100%; overflow-x: auto; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* ==================== 8. SYLLABUS, TESTS & REVIEW ==================== */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; align-items: center; }
+    .filter-bar > input, .filter-bar > select { flex: 1 1 130px; }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .toggle-pill.active { background: var(--warning-soft); border-color: var(--warning); color: var(--warning-text); }
+
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; width: 100%; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill-btn { padding: 6px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-muted); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
+    .book-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; width: 100%; }
+    .book-header { width: 100%; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-alt); border-bottom: 1px solid var(--border); text-align: left; }
+    .book-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+    .book-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .book-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .book-body.collapsed { display: none; }
+
+    .book-manage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(99, 102, 241, 0.05);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .book-manage-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .book-manage-actions { display: flex; align-items: center; gap: 6px; }
+    .book-footer-bar {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    .chapter-row { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .chapter-row:last-child { border-bottom: none; }
+    .chapter-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .chapter-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .chapter-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chk-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .chk-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+    .test-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .test-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .test-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .test-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .test-stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; text-align: center; }
+    .stat-mini-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .stat-mini-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .test-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
+    .queue-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .mistake-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+    .mistake-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .mistake-card.mastered { border-color: rgba(16,185,129,0.45); background: var(--success-soft); }
+    .mistake-fact { background: var(--surface); border-left: 3px solid var(--success); padding: 8px 10px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 12.5px; }
+
+    /* ==================== 9. MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.74);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-size: 15px; font-weight: 800; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-alt); }
+
+    .sync-code-card { background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .calc-preview { background: var(--primary-soft); border: 1px solid rgba(99,102,241,0.3); border-radius: var(--radius-md); padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .calc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--primary-text); opacity: 0.85; }
+    .calc-val { font-size: 13.5px; font-weight: 800; color: var(--primary-text); margin-top: 2px; }
+
+    .review-checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip { padding: 6px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--text-muted); }
+    .tag-chip.selected { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { display: inline-flex; }
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 13px; }
+
+    /* ==================== 10. DESKTOP RESPONSIVE (>= 900px) ==================== */
+    @media (min-width: 900px) {
+      .app-shell { display: flex; min-height: 100vh; }
+      .sidebar {
+        display: flex !important;
+        width: var(--sidebar-w);
+        background: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        border-right: 1px solid rgba(255,255,255,0.08);
+      }
+      .sidebar-brand { padding: 18px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #10b981); color: #fff; display: flex; align-items: center; justify-content: center; }
+      .brand-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+      .brand-sub { font-size: 11px; color: #94a3b8; }
+      .sidebar-nav { padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .nav-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: var(--radius-md); font-size: 13.5px; font-weight: 600; color: var(--sidebar-text); }
+      .nav-item-left { display: flex; align-items: center; gap: 10px; }
+      .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+      .nav-item.active { background: var(--primary); color: #fff; }
+      .nav-badge { background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full); }
+      .sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+      .main-col { flex: 1; min-width: 0; margin-left: var(--sidebar-w); }
+      .main-content { padding: 20px 24px 36px 24px; }
+      .bottom-nav { display: none !important; }
+      .top-header { padding: 12px 24px; }
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .subj-summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .charts-grid { grid-template-columns: 2fr 1fr; }
+      .chart-full { grid-column: 1 / -1; }
+      .two-col-grid { grid-template-columns: 1fr 1fr; }
+      .mistake-grid { grid-template-columns: 1fr 1fr; }
+      .chapter-row { flex-direction: row; align-items: center; justify-content: space-between; }
+      .toast { bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">UPSC NCERT Tracker</div>
+          <div class="brand-sub">Geo • Pol • Econ • Hist</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-action="switch-tab" data-tab="dashboard" data-nav="dashboard">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="syllabus" data-nav="syllabus">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            NCERT Syllabus
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="tests" data-nav="tests">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Test Series
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-action="switch-tab" data-tab="review" data-nav="review">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Review &amp; Mistakes
+          </span>
+          <span id="sidebar-pending-badge" class="nav-badge" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" data-action="open-modal" data-modal="data-modal">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Sync &amp; Backup
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <!-- Sticky Single-Row Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 id="header-title" class="header-title">Dashboard</h1>
+          <button type="button" id="sync-pill" class="sync-pill local" data-action="open-modal" data-modal="data-modal" title="Google Sheets Cloud Sync">
+            <span class="sync-dot"></span>
+            <span id="sync-text">Local Only</span>
+          </button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-action="open-modal" data-modal="data-modal" title="Sync &amp; Backup" aria-label="Sync and Backup">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="toggle-theme" title="Toggle Theme" aria-label="Toggle Theme">
+            <svg id="theme-icon-moon" style="display:none;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-test-modal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Log Test
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Views -->
+      <main class="main-content">
+        <!-- Global Subject Switcher Bar -->
+        <div id="global-subject-bar" class="subject-bar">
+          <button type="button" class="subj-pill active" data-action="set-subject" data-subj="all">All Subjects</button>
+          <button type="button" class="subj-pill" data-action="set-subject" data-subj="geography"><span class="subj-dot" style="background:var(--geo);"></span>Geography</button>
+          <button type="button" class="subj-pill" data-action="set-subject" data-subj="polity"><span class="subj-dot" style="background:var(--pol);"></span>Polity</button>
+          <button type="button" class="subj-pill" data-action="set-subject" data-subj="economics"><span class="subj-dot" style="background:var(--eco);"></span>Economics</button>
+          <button type="button" class="subj-pill" data-action="set-subject" data-subj="history"><span class="subj-dot" style="background:var(--his);"></span>History</button>
+        </div>
+
+        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Google Sheets Cloud Sync Setup Banner -->
+          <div id="sync-setup-banner" class="sync-banner">
+            <div>
+              <div class="card-title" style="color:var(--primary-text);">Connect Google Sheets for Real Cloud Sync</div>
+              <div class="card-sub">Your Apps Script URL is pre-filled. Enter your Personal Sync Code (e.g. <strong>gatecooper21</strong>) to sync across Incognito, phone, and laptop.</div>
+            </div>
+            <input id="banner-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <input id="banner-sync-input" type="text" placeholder="Personal Sync Code (e.g. gatecooper21)" autocomplete="off" />
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="gen-code" data-target="banner-sync-input">Generate Code</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="connect-sheet" data-url-input="banner-url-input" data-code-input="banner-sync-input">Connect &amp; Sync</button>
+            </div>
+          </div>
+
+          <!-- Target Cutoff Card -->
+          <div class="cutoff-bar">
+            <div>
+              <div class="card-title">UPSC Prelims NCERT Target</div>
+              <div class="card-sub">Marking: +2 Correct, -0.67 Wrong (1/3rd negative)</div>
+            </div>
+            <div class="cutoff-input-wrap">
+              <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Target Cutoff:</span>
+              <input id="target-cutoff-input" class="cutoff-input" type="number" min="20" max="95" value="60" />
+              <span style="font-size:12px;font-weight:700;color:var(--text-muted);">%</span>
+            </div>
+          </div>
+
+          <!-- 5 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Syllabus Done</span>
+                <span class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+              </div>
+              <div id="kpi-syl-pct" class="kpi-val">0%</div>
+              <div id="kpi-syl-sub" class="kpi-sub">0 / 0 chapters</div>
+              <div class="progress-track"><div id="kpi-syl-bar" class="progress-fill" style="width:0%"></div></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Tests Logged</span>
+                <span class="kpi-icon" style="background:var(--info-soft);color:var(--info);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <div id="kpi-tests-count" class="kpi-val">0</div>
+              <div id="kpi-tests-sub" class="kpi-sub">D: 0 · Ch: 0 · Subj: 0</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Avg Net Score</span>
+                <span class="kpi-icon" style="background:var(--success-soft);color:var(--success);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-avg-score" class="kpi-val">0.0%</div>
+              <div id="kpi-avg-sub" class="kpi-sub">Target: 60%</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Accuracy</span>
+                <span class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+              </div>
+              <div id="kpi-accuracy" class="kpi-val">0.0%</div>
+              <div id="kpi-accuracy-sub" class="kpi-sub">0 / 0 attempted</div>
+            </div>
+
+            <button type="button" class="kpi-card" style="text-align:left;" data-action="switch-tab" data-tab="review">
+              <div class="kpi-top" style="width:100%;">
+                <span class="kpi-label">Pending Review</span>
+                <span class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <div id="kpi-pending" class="kpi-val">0</div>
+              <div class="kpi-sub">Tap to review →</div>
+            </button>
+          </div>
+
+          <!-- 4-Subject Overview Cards -->
+          <div id="subject-summary-container" class="subj-summary-grid"></div>
+
+          <!-- Pure SVG Charts -->
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Score % &amp; Accuracy % Trend</div>
+                  <div class="card-sub">Performance across tests vs Target Cutoff</div>
+                </div>
+                <select id="trend-filter" style="width:auto;padding:6px 10px;font-size:12px;">
+                  <option value="all">All Tests</option>
+                  <option value="daily">Daily (30Q)</option>
+                  <option value="chapter">Chapter (50Q)</option>
+                  <option value="subject">Subject (50Q)</option>
+                </select>
+              </div>
+              <div id="chart-trend" class="chart-box"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Net Score %</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Accuracy %</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Target Cutoff</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Mistake Root Causes</div>
+                  <div class="card-sub">Error tags across tests &amp; notebook</div>
+                </div>
+              </div>
+              <div id="chart-mistakes" class="chart-box"></div>
+            </div>
+
+            <div class="card chart-full">
+              <div class="card-header">
+                <div>
+                  <div id="books-chart-title" class="card-title">Subject-wise Syllabus Progress vs Avg Test Score</div>
+                  <div id="books-chart-sub" class="card-sub">Tap any subject pill above to view individual NCERT books</div>
+                </div>
+              </div>
+              <div id="chart-books" class="chart-box"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Syllabus Progress %</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Avg Test Score %</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. SYLLABUS VIEW ==================== -->
+        <section id="view-syllabus" class="view-section">
+          <div class="filter-bar">
+            <input id="syl-search" type="search" placeholder="Search chapter or NCERT book..." />
+            <select id="syl-class-filter" style="flex:0 1 115px;">
+              <option value="all">All Classes</option>
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+            <button id="syl-hy-btn" type="button" class="toggle-pill" data-action="toggle-hy">★ High-Yield (11–12)</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-topic-modal">+ Add Topic</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-book-modal">+ Add Book</button>
+          </div>
+          <div id="syllabus-list" class="list-stack"></div>
+        </section>
+
+        <!-- ==================== 3. TEST SERIES VIEW ==================== -->
+        <section id="view-tests" class="view-section">
+          <div class="pill-row">
+            <button type="button" class="pill-btn active" data-action="set-test-subtab" data-subtab="all">All Tests</button>
+            <button type="button" class="pill-btn" data-action="set-test-subtab" data-subtab="daily">Daily Topic (30 Qs)</button>
+            <button type="button" class="pill-btn" data-action="set-test-subtab" data-subtab="chapter">Chapter (50 Qs)</button>
+            <button type="button" class="pill-btn" data-action="set-test-subtab" data-subtab="subject">Subject-wise (50 Qs)</button>
+          </div>
+
+          <div class="filter-bar">
+            <input id="test-search" type="search" placeholder="Search test title, book, or source..." />
+            <select id="test-sort" style="flex:0 1 155px;">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="score-desc">Highest Score %</option>
+              <option value="score-asc">Lowest Score %</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="export-csv">Export CSV</button>
+          </div>
+
+          <div id="tests-list" class="list-stack"></div>
+        </section>
+
+        <!-- ==================== 4. REVIEW & MISTAKES VIEW ==================== -->
+        <section id="view-review" class="view-section">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Pending Reviews Queue</div>
+                  <div class="card-sub">Tests awaiting post-test analysis</div>
+                </div>
+                <span id="pending-queue-badge" class="badge badge-warning">0</span>
+              </div>
+              <div id="pending-reviews-list" class="list-stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Weak Chapters Radar</div>
+                  <div class="card-sub">Chapters scoring below Target Cutoff</div>
+                </div>
+                <span id="weak-radar-badge" class="badge badge-danger">0</span>
+              </div>
+              <div id="weak-areas-list" class="list-stack"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Mistake Notebook</div>
+                <div class="card-sub">Log missed NCERT facts, articles, timelines, and concepts</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-mistake-modal">+ Add Mistake</button>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom:12px;">
+              <input id="mistake-search" type="search" placeholder="Search mistakes or facts..." />
+              <select id="mistake-type-filter">
+                <option value="all">All Root Causes</option>
+                <option value="Conceptual Gap">Conceptual Gap</option>
+                <option value="Silly/Reading Error">Silly/Reading Error</option>
+                <option value="Factual/Memory Lapse">Factual/Memory Lapse</option>
+                <option value="Guesswork Backfired">Guesswork Backfired</option>
+                <option value="Time Pressure">Time Pressure</option>
+              </select>
+              <select id="mistake-status-filter">
+                <option value="all">All Status</option>
+                <option value="pending">Needs Revision</option>
+                <option value="mastered">Mastered</option>
+              </select>
+            </div>
+
+            <div id="mistakes-list" class="mistake-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav">
+      <button type="button" class="bottom-nav-btn active" data-action="switch-tab" data-tab="dashboard" data-nav="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="syllabus" data-nav="syllabus">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Syllabus</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="tests" data-nav="tests">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Tests</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="review" data-nav="review">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Review</span>
+        <span id="mobile-pending-badge" class="bottom-nav-dot" style="display:none;">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: LOG / EDIT TEST ==================== -->
+  <div id="test-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="test-modal-title" class="modal-title">Log UPSC Prelims Test</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="test-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="test-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="t-id" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Subject</label>
+              <select id="t-subject">
+                <option value="geography">Geography</option>
+                <option value="polity">Polity</option>
+                <option value="economics">Economics</option>
+                <option value="history">History</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Test Type</label>
+              <select id="t-type">
+                <option value="daily">Daily Topic (30 Qs)</option>
+                <option value="chapter">Chapter (50 Qs)</option>
+                <option value="subject">Subject-wise (50 Qs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Date</label>
+              <input id="t-date" type="date" required />
+            </div>
+            <div>
+              <label class="field-label">Time Taken (mins)</label>
+              <input id="t-time" type="number" min="1" max="300" placeholder="e.g., 35" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Test Title / Topic</label>
+            <input id="t-title" type="text" placeholder="e.g., Daily Drill: Fundamental Rights" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">NCERT Book</label>
+              <select id="t-book">
+                <option value="">-- Full Subject / General --</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Chapter</label>
+              <select id="t-chapter">
+                <option value="">-- General / Multi-Chapter --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Source / Test Series</label>
+              <input id="t-source" type="text" placeholder="e.g., Vision IAS, ForumIAS, Self" />
+            </div>
+            <div>
+              <label class="field-label">Review Status</label>
+              <select id="t-review-status">
+                <option value="Pending Review">Pending Review</option>
+                <option value="Reviewed">Reviewed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live UPSC Prelims Calculator -->
+          <div class="form-grid-3">
+            <div>
+              <label class="field-label">Total Qs</label>
+              <input id="t-total" type="number" min="1" max="200" value="30" required />
+            </div>
+            <div>
+              <label class="field-label" style="color:var(--success);">Correct (+2)</label>
+              <input id="t-correct" type="number" min="0" value="0" required />
+            </div>
+            <div>
+              <label class="field-label" style="color:var(--danger);">Wrong (-0.67)</label>
+              <input id="t-wrong" type="number" min="0" value="0" required />
+            </div>
+          </div>
+
+          <div id="t-calc-error" style="display:none;color:var(--danger);font-size:12px;font-weight:700;">
+            Correct + Wrong cannot exceed Total Questions.
+          </div>
+
+          <div class="calc-preview">
+            <div>
+              <div class="calc-label">Unattempted</div>
+              <div id="calc-unatt" class="calc-val">30</div>
+            </div>
+            <div>
+              <div class="calc-label">Net Marks</div>
+              <div id="calc-net" class="calc-val">0.00 / 60</div>
+            </div>
+            <div>
+              <div class="calc-label">Net %</div>
+              <div id="calc-pct" class="calc-val">0.0%</div>
+            </div>
+            <div>
+              <div class="calc-label">Accuracy</div>
+              <div id="calc-acc" class="calc-val">0%</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Post-Test Review Checklist</label>
+            <div class="review-checklist-grid">
+              <label class="chk-label"><input type="checkbox" id="rc-wrong" /> Wrong Qs Analyzed</label>
+              <label class="chk-label"><input type="checkbox" id="rc-guess" /> Guessed Qs Checked</label>
+              <label class="chk-label"><input type="checkbox" id="rc-notes" /> Mistake Notebook Updated</label>
+              <label class="chk-label"><input type="checkbox" id="rc-ncert" /> NCERT Revised</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Mistake Root-Cause Tags (Tap to select)</label>
+            <div id="t-mistakes-chips" class="chip-wrap"></div>
+          </div>
+
+          <div>
+            <label class="field-label">Review Notes &amp; Takeaways</label>
+            <textarea id="t-notes" rows="3" placeholder="Key NCERT lines missed, elimination traps, articles/maps to revise..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="test-modal">Cancel</button>
+          <button type="submit" id="t-save-btn" class="btn btn-primary">Save Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT CHAPTER OR TOPIC ==================== -->
+  <div id="topic-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="topic-modal-title" class="modal-title">Add Chapter / Topic</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="topic-modal">✕</button>
+      </div>
+      <form id="topic-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="ct-orig-book" />
+          <input type="hidden" id="ct-edit-ch" />
+          <div>
+            <label class="field-label">Subject</label>
+            <select id="ct-subject">
+              <option value="geography">Geography</option>
+              <option value="polity">Polity</option>
+              <option value="economics">Economics</option>
+              <option value="history">History</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Assign to Book</label>
+            <select id="ct-book" required></select>
+          </div>
+          <div id="ct-single-wrap" style="display:none;">
+            <label class="field-label">Chapter / Topic Name</label>
+            <input id="ct-name-single" type="text" placeholder="e.g., Landforms and Life" />
+          </div>
+          <div id="ct-bulk-wrap">
+            <label class="field-label">Chapter / Topic Name(s)</label>
+            <textarea id="ct-name-bulk" rows="4" placeholder="Enter one chapter per line to add multiple chapters at once, e.g.:&#10;Locating Places on the Earth&#10;Oceans and Continents&#10;Landforms and Life"></textarea>
+            <div class="field-hint">Tip: Paste multiple lines to bulk-add updated NCERT chapters in one tap.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="topic-modal">Cancel</button>
+          <button type="submit" id="ct-save-btn" class="btn btn-primary">Add Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT BOOK ==================== -->
+  <div id="book-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="book-modal-title" class="modal-title">Add NCERT / Reference Book</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="book-modal">✕</button>
+      </div>
+      <form id="book-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="bk-id" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Subject</label>
+              <select id="bk-subject">
+                <option value="geography">Geography</option>
+                <option value="polity">Polity</option>
+                <option value="economics">Economics</option>
+                <option value="history">History</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Class</label>
+              <select id="bk-cls">
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Book Title</label>
+            <input id="bk-title" type="text" placeholder="e.g., Exploring Society: India and Beyond" required />
+          </div>
+          <label class="chk-label" style="padding:4px 0;">
+            <input type="checkbox" id="bk-hy" /> Mark as High-Yield (Class 11–12 / Core)
+          </label>
+          <div id="bk-chapters-wrap">
+            <label class="field-label">Initial Chapters (Optional — one per line)</label>
+            <textarea id="bk-chapters" rows="4" placeholder="Chapter 1&#10;Chapter 2&#10;Chapter 3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="book-modal">Cancel</button>
+          <button type="submit" id="bk-save-btn" class="btn btn-primary">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT MISTAKE ==================== -->
+  <div id="mistake-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="mistake-modal-title" class="modal-title">Add to Mistake Notebook</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="mistake-modal">✕</button>
+      </div>
+      <form id="mistake-form" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="m-id" />
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Subject</label>
+              <select id="m-subject">
+                <option value="geography">Geography</option>
+                <option value="polity">Polity</option>
+                <option value="economics">Economics</option>
+                <option value="history">History</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Root Cause</label>
+              <select id="m-type" required>
+                <option value="Conceptual Gap">Conceptual Gap</option>
+                <option value="Silly/Reading Error">Silly/Reading Error</option>
+                <option value="Factual/Memory Lapse">Factual/Memory Lapse</option>
+                <option value="Guesswork Backfired">Guesswork Backfired</option>
+                <option value="Time Pressure">Time Pressure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">NCERT Book</label>
+              <select id="m-book">
+                <option value="">-- General --</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Chapter</label>
+              <select id="m-chapter">
+                <option value="">-- General --</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Date</label>
+            <input id="m-date" type="date" required />
+          </div>
+          <div>
+            <label class="field-label">Missed Question / Concept</label>
+            <textarea id="m-question" rows="2" placeholder="What went wrong in the question?" required></textarea>
+          </div>
+          <div>
+            <label class="field-label">Correct NCERT Fact / Takeaway</label>
+            <textarea id="m-fact" rows="3" placeholder="Write the exact NCERT fact or trick to remember..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="mistake-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Mistake</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SYNC & BACKUP ==================== -->
+  <div id="data-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Google Sheets Sync &amp; Backup</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="data-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-code-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="card-title" style="font-size:13.5px;">Google Sheets Cloud Sync</span>
+            <span id="modal-sync-badge" class="badge badge-warning">Local Only</span>
+          </div>
+
+          <div id="modal-sync-error" style="display:none;background:var(--danger-soft);color:var(--danger-text);border:1px solid rgba(244,63,94,0.3);border-radius:var(--radius-sm);padding:8px 10px;font-size:12px;"></div>
+
+          <div id="modal-sync-active" style="display:none;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;">
+              <div style="min-width:0;">
+                <div style="font-size:11px;color:var(--text-muted);">Sync Code</div>
+                <strong id="modal-active-code" style="font-size:14.5px;letter-spacing:0.04em;color:var(--primary);"></strong>
+                <div id="modal-last-synced" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Not synced yet</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="disconnect-sheet">Disconnect</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="push-sheet">Push Now</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="pull-sheet">Pull Now</button>
+            </div>
+            <button type="button" class="btn btn-success-soft btn-sm" style="width:100%;" data-action="copy-quick-link">Copy Quick-Connect Link (1-Click Incognito / Mobile)</button>
+          </div>
+
+          <div id="modal-sync-form" style="display:flex;flex-direction:column;gap:8px;">
+            <p style="font-size:12px;color:var(--text-muted);">
+              Enter your deployed Google Apps Script Web App URL (ends in /exec) and a Sync Code (min 3 characters).
+            </p>
+            <input id="modal-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <input id="modal-sync-input" type="text" placeholder="e.g. gatecooper21" autocomplete="off" />
+            <div class="sync-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="gen-code" data-target="modal-sync-input">Generate Code</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="connect-sheet" data-url-input="modal-url-input" data-code-input="modal-sync-input">Connect &amp; Sync</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-code-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="card-title" style="font-size:13.5px;">Copy / Paste Text Backup</span>
+            <button type="button" class="btn btn-primary btn-sm" data-action="copy-backup">Copy Backup Text</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);">
+            Copy your entire tracker as text to Notes/WhatsApp, or paste a saved backup below to restore.
+          </p>
+          <textarea id="backup-text-area" rows="3" placeholder="Tap Copy Backup Text or paste saved JSON here..."></textarea>
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="restore-backup">Restore from Text</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="export-csv">Export Tests CSV</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-success-soft btn-sm" data-action="load-sample">Load Sample Data</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" data-action="clear-all">Reset to Blank Slate</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-action="close-modal" data-modal="data-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="confirm-title" class="modal-title">Confirm Action</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="confirm-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg" style="font-size:13.5px;color:var(--text-muted);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-modal="confirm-modal">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger" data-action="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SYNC CONFLICT ==================== -->
+  <div id="conflict-modal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">Sync Conflict Detected</div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal="conflict-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="conflict-msg" style="font-size:13px;color:var(--text-muted);"></p>
+      </div>
+      <div class="modal-footer" style="flex-direction:column;gap:8px;">
+        <button type="button" class="btn btn-primary" style="width:100%;" data-action="resolve-conflict" data-choice="cloud">Load from Google Sheets</button>
+        <button type="button" class="btn btn-secondary" style="width:100%;" data-action="resolve-conflict" data-choice="local">Overwrite Sheet with Local Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== SINGLE STANDARD SCRIPT ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULT_SHEET_SYNC_URL = "https://script.google.com/macros/s/AKfycbyPtvnmHvwRgSNHVit1e_qzSvtR9VgKEWJ8fY0WmUYc_0kJHg2ylcJSmaERd6yOJCSHLg/exec";
+
+      const LOCAL_KEY = "upsc_ncert_4subj_v2";
+      const PREV_KEYS = ["upsc_ncert_4subj_v1", "upsc_geo_tracker_v3"];
+      const SYNC_URL_KEY = "upsc_ncert_sheet_url_v1";
+      const SYNC_CODE_KEY = "upsc_ncert_4subj_code_v1";
+
+      const MISTAKE_TYPES = [
+        "Conceptual Gap",
+        "Silly/Reading Error",
+        "Factual/Memory Lapse",
+        "Guesswork Backfired",
+        "Time Pressure"
+      ];
+
+      const SUBJECT_KEYS = ["geography", "polity", "economics", "history"];
+      const SUBJECTS = {
+        geography: { label: "Geography", badge: "badge-geo", color: "#6366f1", prefix: "G" },
+        polity: { label: "Polity", badge: "badge-pol", color: "#8b5cf6", prefix: "P" },
+        economics: { label: "Economics", badge: "badge-eco", color: "#10b981", prefix: "E" },
+        history: { label: "History", badge: "badge-his", color: "#f59e0b", prefix: "H" }
+      };
+
+      /* ==================== 1. ALL 32 NCERT BOOKS (CLASS 6–12) ==================== */
+      function createBaseSyllabus() {
+        const books = [
+          // GEOGRAPHY (9 books)
+          { id: "g6", subject: "geography", cls: 6, title: "The Earth Our Habitat", short: "G-6", highYield: false,
+            chapters: [
+              "The Earth in the Solar System", "Globe: Latitudes and Longitudes", "Motions of the Earth",
+              "Maps", "Major Domains of the Earth", "Major Landforms of the Earth",
+              "Our Country - India", "India: Climate, Vegetation and Wildlife"
+            ] },
+          { id: "g7", subject: "geography", cls: 7, title: "Our Environment", short: "G-7", highYield: false,
+            chapters: [
+              "Environment", "Inside Our Earth", "Our Changing Earth", "Air", "Water",
+              "Natural Vegetation and Wildlife", "Human Environment: Settlement, Transport and Communication",
+              "Human Environment Interactions: Tropical and Subtropical Region", "Life in the Deserts"
+            ] },
+          { id: "g8", subject: "geography", cls: 8, title: "Resources and Development", short: "G-8", highYield: false,
+            chapters: [
+              "Resources", "Land, Soil, Water, Natural Vegetation and Wildlife Resources",
+              "Mineral and Power Resources", "Agriculture", "Industries", "Human Resources"
+            ] },
+          { id: "g9", subject: "geography", cls: 9, title: "Contemporary India - I", short: "G-9", highYield: false,
+            chapters: [
+              "India - Size and Location", "Physical Features of India", "Drainage",
+              "Climate", "Natural Vegetation and Wildlife", "Population"
+            ] },
+          { id: "g10", subject: "geography", cls: 10, title: "Contemporary India - II", short: "G-10", highYield: false,
+            chapters: [
+              "Resources and Development", "Forest and Wildlife Resources", "Water Resources",
+              "Agriculture", "Minerals and Energy Resources", "Manufacturing Industries",
+              "Lifelines of National Economy"
+            ] },
+          { id: "g11p", subject: "geography", cls: 11, title: "Fundamentals of Physical Geography", short: "G-11P", highYield: true,
+            chapters: [
+              "Geography as a Discipline", "The Origin and Evolution of the Earth", "Interior of the Earth",
+              "Distribution of Oceans and Continents", "Minerals and Rocks", "Geomorphic Processes",
+              "Landforms and their Evolution", "Composition and Structure of Atmosphere",
+              "Solar Radiation, Heat Balance and Temperature", "Atmospheric Circulation and Weather Systems",
+              "Water in the Atmosphere", "World Climate and Climate Change", "Water (Oceans)",
+              "Movements of Ocean Water", "Life on the Earth", "Biodiversity and Conservation"
+            ] },
+          { id: "g11i", subject: "geography", cls: 11, title: "India: Physical Environment", short: "G-11I", highYield: true,
+            chapters: [
+              "India - Location", "Structure and Physiography", "Drainage System",
+              "Climate", "Natural Vegetation", "Soils", "Natural Hazards and Disasters"
+            ] },
+          { id: "g12h", subject: "geography", cls: 12, title: "Fundamentals of Human Geography", short: "G-12H", highYield: true,
+            chapters: [
+              "Human Geography: Nature and Scope", "The World Population: Distribution, Density and Growth",
+              "Human Development", "Primary Activities", "Secondary Activities",
+              "Tertiary and Quaternary Activities", "Transport and Communication",
+              "International Trade", "Human Settlements"
+            ] },
+          { id: "g12i", subject: "geography", cls: 12, title: "India: People and Economy", short: "G-12I", highYield: true,
+            chapters: [
+              "Population: Distribution, Density, Growth and Composition", "Human Settlements",
+              "Land Resources and Agriculture", "Water Resources", "Mineral and Energy Resources",
+              "Planning and Sustainable Development in Indian Context", "Transport and Communication",
+              "International Trade", "Geographical Perspective on Selected Issues and Problems"
+            ] },
+
+          // POLITY (9 books)
+          { id: "p6", subject: "polity", cls: 6, title: "Social and Political Life - I", short: "P-6", highYield: false,
+            chapters: [
+              "Understanding Diversity", "Diversity and Discrimination", "What is Government?",
+              "Panchayati Raj", "Rural Administration", "Urban Administration",
+              "Rural Livelihoods", "Urban Livelihoods"
+            ] },
+          { id: "p7", subject: "polity", cls: 7, title: "Social and Political Life - II", short: "P-7", highYield: false,
+            chapters: [
+              "On Equality", "Role of the Government in Health", "How the State Government Works",
+              "Growing up as Boys and Girls", "Women Change the World", "Understanding Media",
+              "Markets Around Us", "A Shirt in the Market"
+            ] },
+          { id: "p8", subject: "polity", cls: 8, title: "Social and Political Life - III", short: "P-8", highYield: false,
+            chapters: [
+              "The Indian Constitution", "Understanding Secularism", "Parliament and the Making of Laws",
+              "Judiciary", "Understanding Marginalisation", "Confronting Marginalisation",
+              "Public Facilities", "Law and Social Justice"
+            ] },
+          { id: "p9", subject: "polity", cls: 9, title: "Democratic Politics - I", short: "P-9", highYield: false,
+            chapters: [
+              "What is Democracy? Why Democracy?", "Constitutional Design", "Electoral Politics",
+              "Working of Institutions", "Democratic Rights"
+            ] },
+          { id: "p10", subject: "polity", cls: 10, title: "Democratic Politics - II", short: "P-10", highYield: false,
+            chapters: [
+              "Power Sharing", "Federalism", "Gender, Religion and Caste",
+              "Political Parties", "Outcomes of Democracy"
+            ] },
+          { id: "p11c", subject: "polity", cls: 11, title: "Indian Constitution at Work", short: "P-11C", highYield: true,
+            chapters: [
+              "Constitution: Why and How?", "Rights in the Indian Constitution", "Election and Representation",
+              "Executive", "Legislature", "Judiciary", "Federalism", "Local Governments",
+              "Constitution as a Living Document", "The Philosophy of the Constitution"
+            ] },
+          { id: "p11t", subject: "polity", cls: 11, title: "Political Theory", short: "P-11T", highYield: true,
+            chapters: [
+              "Political Theory: An Introduction", "Freedom", "Equality", "Social Justice",
+              "Rights", "Citizenship", "Nationalism", "Secularism"
+            ] },
+          { id: "p12w", subject: "polity", cls: 12, title: "Contemporary World Politics", short: "P-12W", highYield: true,
+            chapters: [
+              "The End of Bipolarity", "Contemporary Centres of Power", "Contemporary South Asia",
+              "International Organisations", "Security in the Contemporary World",
+              "Environment and Natural Resources", "Globalisation"
+            ] },
+          { id: "p12i", subject: "polity", cls: 12, title: "Politics in India Since Independence", short: "P-12I", highYield: true,
+            chapters: [
+              "Challenges of Nation Building", "Era of One-Party Dominance", "Politics of Planned Development",
+              "India's External Relations", "Challenges to and Restoration of the Congress System",
+              "The Crisis of Democratic Order", "Regional Aspirations", "Recent Developments in Indian Politics"
+            ] },
+
+          // ECONOMICS (5 books)
+          { id: "e9", subject: "economics", cls: 9, title: "Economics", short: "E-9", highYield: false,
+            chapters: [
+              "The Story of Village Palampur", "People as Resource",
+              "Poverty as a Challenge", "Food Security in India"
+            ] },
+          { id: "e10", subject: "economics", cls: 10, title: "Understanding Economic Development", short: "E-10", highYield: false,
+            chapters: [
+              "Development", "Sectors of the Indian Economy", "Money and Credit",
+              "Globalisation and the Indian Economy", "Consumer Rights"
+            ] },
+          { id: "e11", subject: "economics", cls: 11, title: "Indian Economic Development", short: "E-11", highYield: true,
+            chapters: [
+              "Indian Economy on the Eve of Independence", "Indian Economy 1950-1990",
+              "Liberalisation, Privatisation and Globalisation: An Appraisal", "Human Capital Formation in India",
+              "Rural Development", "Employment: Growth, Informalisation and Other Issues",
+              "Environment and Sustainable Development", "Comparative Development Experiences of India and Its Neighbours"
+            ] },
+          { id: "e12m", subject: "economics", cls: 12, title: "Introductory Macroeconomics", short: "E-12M", highYield: true,
+            chapters: [
+              "Introduction", "National Income Accounting", "Money and Banking",
+              "Determination of Income and Employment", "Government Budget and the Economy",
+              "Open Economy Macroeconomics"
+            ] },
+          { id: "e12i", subject: "economics", cls: 12, title: "Introductory Microeconomics", short: "E-12i", highYield: true,
+            chapters: [
+              "Introduction", "Theory of Consumer Behaviour", "Production and Costs",
+              "The Theory of the Firm under Perfect Competition", "Market Equilibrium"
+            ] },
+
+          // HISTORY (9 books)
+          { id: "h6", subject: "history", cls: 6, title: "Our Pasts - I", short: "H-6", highYield: false,
+            chapters: [
+              "Introduction: What, Where, How and When?", "From Hunting-Gathering to Growing Food",
+              "In the Earliest Cities", "What Books and Burials Tell Us",
+              "Kingdoms, Kings and an Early Republic", "New Questions and Ideas",
+              "From a Kingdom to an Empire", "Villages, Towns and Trade",
+              "New Empires and Kingdoms", "Buildings, Paintings and Books"
+            ] },
+          { id: "h7", subject: "history", cls: 7, title: "Our Pasts - II", short: "H-7", highYield: false,
+            chapters: [
+              "Tracing Changes Through a Thousand Years", "Kings and Kingdoms",
+              "Delhi: 12th to 15th Century", "The Mughals (16th to 17th Century)",
+              "Tribes, Nomads and Settled Communities", "Devotional Paths to the Divine",
+              "The Making of Regional Cultures", "Eighteenth-Century Political Formations"
+            ] },
+          { id: "h8", subject: "history", cls: 8, title: "Our Pasts - III", short: "H-8", highYield: false,
+            chapters: [
+              "How, When and Where", "From Trade to Territory", "Ruling the Countryside",
+              "Tribals, Dikus and the Vision of a Golden Age", "When People Rebel: 1857 and After",
+              "Civilising the Native, Educating the Nation", "Women, Caste and Reform",
+              "The Making of the National Movement: 1870s-1947"
+            ] },
+          { id: "h9", subject: "history", cls: 9, title: "India and the Contemporary World - I", short: "H-9", highYield: false,
+            chapters: [
+              "The French Revolution", "Socialism in Europe and the Russian Revolution",
+              "Nazism and the Rise of Hitler", "Forest Society and Colonialism",
+              "Pastoralists in the Modern World"
+            ] },
+          { id: "h10", subject: "history", cls: 10, title: "India and the Contemporary World - II", short: "H-10", highYield: false,
+            chapters: [
+              "The Rise of Nationalism in Europe", "Nationalism in India",
+              "The Making of a Global World", "The Age of Industrialisation",
+              "Print Culture and the Modern World"
+            ] },
+          { id: "h11", subject: "history", cls: 11, title: "Themes in World History", short: "H-11", highYield: true,
+            chapters: [
+              "Writing and City Life", "An Empire Across Three Continents",
+              "Nomadic Empires", "The Three Orders", "Changing Cultural Traditions",
+              "Displacing Indigenous Peoples", "Paths to Modernisation"
+            ] },
+          { id: "h12_1", subject: "history", cls: 12, title: "Themes in Indian History - Part I", short: "H-12A", highYield: true,
+            chapters: [
+              "Bricks, Beads and Bones: The Harappan Civilisation",
+              "Kings, Farmers and Towns: Early States and Economies",
+              "Kinship, Caste and Class: Early Societies",
+              "Thinkers, Beliefs and Buildings: Cultural Developments"
+            ] },
+          { id: "h12_2", subject: "history", cls: 12, title: "Themes in Indian History - Part II", short: "H-12B", highYield: true,
+            chapters: [
+              "Through the Eyes of Travellers", "Bhakti-Sufi Traditions",
+              "An Imperial Capital: Vijayanagara", "Peasants, Zamindars and the State"
+            ] },
+          { id: "h12_3", subject: "history", cls: 12, title: "Themes in Indian History - Part III", short: "H-12C", highYield: true,
+            chapters: [
+              "Colonialism and the Countryside", "Rebels and the Raj: 1857 Revolt",
+              "Mahatma Gandhi and the Nationalist Movement", "Framing the Constitution"
+            ] }
+        ];
+
+        return books.map(function (b) {
+          return {
+            id: b.id,
+            subject: b.subject,
+            cls: b.cls,
+            title: b.title,
+            short: b.short,
+            highYield: b.highYield,
+            chapters: b.chapters.map(function (name, idx) {
+              return {
+                id: b.id + "_ch" + (idx + 1),
+                name: name,
+                r1: false, r2: false, r3: false, notes: false, pyqs: false
+              };
+            })
+          };
+        });
+      }
+
+      function createBlankState(keepDark) {
+        return {
+          targetCutoff: 60,
+          darkMode: keepDark !== undefined ? !!keepDark : true,
+          syllabus: createBaseSyllabus(),
+          tests: [],
+          mistakes: [],
+          updatedAt: Date.now()
+        };
+      }
+
+      function createSampleState(keepDark) {
+        const syl = createBaseSyllabus();
+        function mark(bid, idx, obj) {
+          const b = syl.find(function (x) { return x.id === bid; });
+          if (b && b.chapters[idx]) Object.assign(b.chapters[idx], obj);
+        }
+        mark("g11p", 2, { r1: true, r2: true, r3: true, notes: true, pyqs: true });
+        mark("g11i", 2, { r1: true, r2: true, notes: true });
+        mark("p11c", 1, { r1: true, r2: true, r3: true, notes: true, pyqs: true });
+        mark("e12m", 2, { r1: true, r2: true, notes: true });
+        mark("h12_1", 0, { r1: true, r2: true, pyqs: true });
+
+        return {
+          targetCutoff: 60,
+          darkMode: keepDark !== undefined ? !!keepDark : true,
+          syllabus: syl,
+          tests: [
+            {
+              id: "t_s1", subject: "geography", type: "daily", date: "2026-12-01", timeMins: 28,
+              title: "Daily Drill: Interior of the Earth", bookId: "g11p", chapterId: "g11p_ch3",
+              source: "Vision IAS", totalQs: 30, correct: 22, wrong: 5,
+              checklist: { wrong: true, guess: true, notes: true, ncert: true },
+              mistakes: ["Conceptual Gap", "Silly/Reading Error"],
+              reviewStatus: "Reviewed",
+              notes: "Revised S-wave shadow zone (105 to 145 deg) and Lehmann discontinuity."
+            },
+            {
+              id: "t_s2", subject: "polity", type: "chapter", date: "2026-12-03", timeMins: 46,
+              title: "Ch. Test: Rights in the Indian Constitution", bookId: "p11c", chapterId: "p11c_ch2",
+              source: "ForumIAS", totalQs: 50, correct: 36, wrong: 8,
+              checklist: { wrong: true, guess: true, notes: false, ncert: true },
+              mistakes: ["Factual/Memory Lapse"],
+              reviewStatus: "Reviewed",
+              notes: "Good accuracy on Art 19 & 21; revise Preventive Detention clauses under Art 22."
+            },
+            {
+              id: "t_s3", subject: "economics", type: "daily", date: "2026-12-05", timeMins: 32,
+              title: "Daily Drill: Money and Banking", bookId: "e12m", chapterId: "e12m_ch3",
+              source: "Self NCERT", totalQs: 30, correct: 16, wrong: 10,
+              checklist: { wrong: false, guess: false, notes: false, ncert: false },
+              mistakes: ["Conceptual Gap", "Guesswork Backfired"],
+              reviewStatus: "Pending Review",
+              notes: "Confused M1 vs M3 money multiplier impact when CRR changes."
+            },
+            {
+              id: "t_s4", subject: "history", type: "subject", date: "2026-12-07", timeMins: 52,
+              title: "Ancient History Sectional Test", bookId: "h12_1", chapterId: "h12_1_ch1",
+              source: "Insights", totalQs: 50, correct: 33, wrong: 11,
+              checklist: { wrong: true, guess: false, notes: false, ncert: false },
+              mistakes: ["Factual/Memory Lapse", "Time Pressure"],
+              reviewStatus: "Pending Review",
+              notes: "Revise Harappan craft centres (Chanhudaro, Lothal, Nageshwar)."
+            }
+          ],
+          mistakes: [
+            {
+              id: "m_s1", subject: "economics", date: "2026-12-05", type: "Conceptual Gap",
+              bookId: "e12m", chapterId: "e12m_ch3",
+              question: "Assumed increasing CRR increases money multiplier.",
+              fact: "Money multiplier = 1 / reserve ratio. Higher CRR reduces banks' lending capacity and lowers the money multiplier.",
+              mastered: false
+            },
+            {
+              id: "m_s2", subject: "history", date: "2026-12-07", type: "Factual/Memory Lapse",
+              bookId: "h12_1", chapterId: "h12_1_ch1",
+              question: "Mixed up Harappan sites known for shell-making vs lapis lazuli.",
+              fact: "Nageshwar & Balakot = shell objects; Shortughai (Afghanistan) = lapis lazuli; Lothal = carnelian.",
+              mastered: false
+            }
+          ],
+          updatedAt: Date.now()
+        };
+      }
+
+      /* ==================== 2. APP STATE & PERSISTENCE ==================== */
+      let state = createBlankState(true);
+      let activeSheetUrl = DEFAULT_SHEET_SYNC_URL;
+      let activeSyncCode = "";
+      let lastSyncedAt = "";
+      let lastSyncError = "";
+      let syncDebounceTimer = null;
+      let hasPendingCloudSave = false;
+      let pendingConflict = null;
+
+      let activeTab = "dashboard";
+      let activeSubject = "all";
+      let highYieldOnly = false;
+      let activeTestSubTab = "all";
+      let collapsedBooks = {};
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      function safeGetStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function safeSetStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+      }
+
+      function safeRemoveStorage(key) {
+        try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+      }
+
+      function loadLocalState() {
+        const keys = [LOCAL_KEY].concat(PREV_KEYS);
+        for (let i = 0; i < keys.length; i++) {
+          const raw = safeGetStorage(keys[i]);
+          if (!raw) continue;
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.syllabus)) {
+              return {
+                targetCutoff: parsed.targetCutoff !== undefined ? Number(parsed.targetCutoff) : 60,
+                darkMode: parsed.darkMode !== undefined ? !!parsed.darkMode : true,
+                syllabus: parsed.syllabus,
+                tests: Array.isArray(parsed.tests) ? parsed.tests : [],
+                mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+                updatedAt: parsed.updatedAt || 0
+              };
+            }
+          } catch (e) { /* try next key */ }
+        }
+        return createBlankState(true);
+      }
+
+      function normalizeSyncCode(raw) {
+        return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      }
+
+      function isValidSheetUrl(url) {
+        return typeof url === "string" && url.trim().indexOf("https://script.google.com/") === 0;
+      }
+
+      function isSheetConnected() {
+        return isValidSheetUrl(activeSheetUrl) && activeSyncCode.length >= 3;
+      }
+
+      function saveSyncCredentials(url, code) {
+        activeSheetUrl = String(url || "").trim();
+        activeSyncCode = code || "";
+        if (activeSheetUrl) safeSetStorage(SYNC_URL_KEY, activeSheetUrl);
+        else safeRemoveStorage(SYNC_URL_KEY);
+        if (activeSyncCode) safeSetStorage(SYNC_CODE_KEY, activeSyncCode);
+        else safeRemoveStorage(SYNC_CODE_KEY);
+        updateSyncUI();
+      }
+
+      function hasMeaningfulData(st) {
+        if (!st) return false;
+        if (Array.isArray(st.tests) && st.tests.length > 0) return true;
+        if (Array.isArray(st.mistakes) && st.mistakes.length > 0) return true;
+        if (Array.isArray(st.syllabus)) {
+          for (let i = 0; i < st.syllabus.length; i++) {
+            const chs = st.syllabus[i].chapters || [];
+            for (let j = 0; j < chs.length; j++) {
+              const c = chs[j];
+              if (c.r1 || c.r2 || c.r3 || c.notes || c.pyqs) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function buildSummaryArray() {
+        return SUBJECT_KEYS.map(function (key) {
+          const s = SUBJECTS[key];
+          const books = state.syllabus.filter(function (b) { return b.subject === key; });
+          let totalChapters = 0, completedChapters = 0;
+          books.forEach(function (b) {
+            (b.chapters || []).forEach(function (c) {
+              totalChapters++;
+              if (getChapterStatus(c) !== "Not Started") completedChapters++;
+            });
+          });
+          const sTests = state.tests.filter(function (t) { return t.subject === key; });
+          const avgScorePct = sTests.length
+            ? Number((sTests.reduce(function (a, t) { return a + calcMetrics(t).netPct; }, 0) / sTests.length).toFixed(1))
+            : 0;
+          return {
+            subject: s.label,
+            totalChapters: totalChapters,
+            completedChapters: completedChapters,
+            completionPct: totalChapters ? Math.round((completedChapters / totalChapters) * 100) : 0,
+            testsCount: sTests.length,
+            avgScorePct: avgScorePct
+          };
+        });
+      }
+
+      function buildSyncPayload() {
+        return {
+          targetCutoff: state.targetCutoff,
+          darkMode: state.darkMode,
+          syllabus: state.syllabus,
+          tests: state.tests,
+          mistakes: state.mistakes,
+          summary: buildSummaryArray(),
+          updatedAt: state.updatedAt || Date.now()
+        };
+      }
+
+      function setSyncPill(mode, label) {
+        const pill = document.getElementById("sync-pill");
+        const txt = document.getElementById("sync-text");
+        if (pill) pill.className = "sync-pill " + mode;
+        if (txt) txt.textContent = label;
+      }
+
+      function updateSyncUI(statusOverride) {
+        const banner = document.getElementById("sync-setup-banner");
+        const modalBadge = document.getElementById("modal-sync-badge");
+        const modalActive = document.getElementById("modal-sync-active");
+        const modalForm = document.getElementById("modal-sync-form");
+        const modalCodeEl = document.getElementById("modal-active-code");
+        const modalLastEl = document.getElementById("modal-last-synced");
+        const modalErrEl = document.getElementById("modal-sync-error");
+        const bannerUrl = document.getElementById("banner-url-input");
+        const modalUrl = document.getElementById("modal-url-input");
+
+        if (bannerUrl && !bannerUrl.value && activeSheetUrl) bannerUrl.value = activeSheetUrl;
+        if (modalUrl && !modalUrl.value && activeSheetUrl) modalUrl.value = activeSheetUrl;
+
+        if (modalErrEl) {
+          if (lastSyncError) {
+            modalErrEl.style.display = "block";
+            modalErrEl.textContent = "Sync Error: " + lastSyncError;
+          } else {
+            modalErrEl.style.display = "none";
+          }
+        }
+
+        if (isSheetConnected()) {
+          if (banner) banner.style.display = "none";
+          if (modalActive) modalActive.style.display = "flex";
+          if (modalForm) modalForm.style.display = "none";
+          if (modalCodeEl) modalCodeEl.textContent = activeSyncCode.toUpperCase();
+          if (modalLastEl) modalLastEl.textContent = lastSyncedAt ? ("Last synced: " + lastSyncedAt) : "Connected to Google Sheets";
+
+          if (statusOverride === "saving") {
+            setSyncPill("saving", "Syncing...");
+            if (modalBadge) { modalBadge.className = "badge badge-info"; modalBadge.textContent = "Syncing..."; }
+          } else if (statusOverride === "error" || lastSyncError) {
+            setSyncPill("error", "Sync Error");
+            if (modalBadge) { modalBadge.className = "badge badge-danger"; modalBadge.textContent = "Sync Error"; }
+          } else if (lastSyncedAt) {
+            setSyncPill("cloud", "Sheet Synced");
+            if (modalBadge) { modalBadge.className = "badge badge-success"; modalBadge.textContent = "Sheet Synced"; }
+          } else {
+            setSyncPill("local", "Local Only");
+            if (modalBadge) { modalBadge.className = "badge badge-warning"; modalBadge.textContent = "Not Synced Yet"; }
+          }
+        } else {
+          if (banner) banner.style.display = "flex";
+          if (modalBadge) { modalBadge.className = "badge badge-warning"; modalBadge.textContent = "Local Only"; }
+          if (modalActive) modalActive.style.display = "none";
+          if (modalForm) modalForm.style.display = "flex";
+          setSyncPill("local", "Local Only");
+        }
+      }
+
+      async function fetchSheetLoad(url, code) {
+        const sep = url.indexOf("?") >= 0 ? "&" : "?";
+        const endpoint = url + sep + "action=load&code=" + encodeURIComponent(code) + "&_t=" + Date.now();
+        const res = await fetch(endpoint, { method: "GET", redirect: "follow" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (!json || json.ok !== true) throw new Error((json && json.error) || "Invalid Apps Script response");
+        return json;
+      }
+
+      async function postSheetSave(url, code, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: JSON.stringify({ action: "save", code: code, data: payload, updatedAt: payload.updatedAt })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (!json || json.ok !== true) throw new Error((json && json.error) || "Save rejected by Apps Script");
+        return json;
+      }
+
+      function applyCloudData(cloudData) {
+        state = {
+          targetCutoff: cloudData.targetCutoff !== undefined ? Number(cloudData.targetCutoff) : 60,
+          darkMode: cloudData.darkMode !== undefined ? !!cloudData.darkMode : state.darkMode,
+          syllabus: Array.isArray(cloudData.syllabus) ? cloudData.syllabus : createBaseSyllabus(),
+          tests: Array.isArray(cloudData.tests) ? cloudData.tests : [],
+          mistakes: Array.isArray(cloudData.mistakes) ? cloudData.mistakes : [],
+          updatedAt: cloudData.updatedAt || Date.now()
+        };
+        safeSetStorage(LOCAL_KEY, JSON.stringify(state));
+        applyTheme();
+        renderAll();
+      }
+
+      async function pushCurrentStateToSheet(silent) {
+        if (!isSheetConnected()) return false;
+        lastSyncError = "";
+        hasPendingCloudSave = false;
+        updateSyncUI("saving");
+        try {
+          await postSheetSave(activeSheetUrl, activeSyncCode, buildSyncPayload());
+          lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          updateSyncUI("cloud");
+          if (!silent) showToast("Saved to Google Sheets!");
+          return true;
+        } catch (err) {
+          lastSyncError = (err && err.message) ? err.message : "Network error";
+          updateSyncUI("error");
+          if (!silent) showToast("Sync Error: " + lastSyncError);
+          return false;
+        }
+      }
+
+      function saveState() {
+        state.updatedAt = Date.now();
+        safeSetStorage(LOCAL_KEY, JSON.stringify(state));
+        if (isSheetConnected()) {
+          hasPendingCloudSave = true;
+          clearTimeout(syncDebounceTimer);
+          syncDebounceTimer = setTimeout(function () {
+            pushCurrentStateToSheet(true);
+          }, 700);
+        } else {
+          updateSyncUI();
+        }
+      }
+
+      async function connectSheetSync(urlInputId, codeInputId) {
+        const urlEl = document.getElementById(urlInputId);
+        const codeEl = document.getElementById(codeInputId);
+        const url = urlEl ? urlEl.value.trim() : "";
+        const code = normalizeSyncCode(codeEl ? codeEl.value : "");
+
+        if (!isValidSheetUrl(url)) {
+          showToast("URL must start with https://script.google.com/");
+          return;
+        }
+        if (code.length < 3) {
+          showToast("Sync Code must be at least 3 characters.");
+          return;
+        }
+
+        saveSyncCredentials(url, code);
+        lastSyncError = "";
+        updateSyncUI("saving");
+
+        try {
+          const res = await fetchSheetLoad(url, code);
+          const localHas = hasMeaningfulData(state);
+          const cloudHas = !!(res.found && res.data && hasMeaningfulData(res.data));
+
+          if (cloudHas && !localHas) {
+            applyCloudData(res.data);
+            lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            updateSyncUI("cloud");
+            showToast("Loaded from Google Sheets (" + code.toUpperCase() + ")!");
+          } else if (!res.found) {
+            await pushCurrentStateToSheet(true);
+            showToast(localHas ? "Local data pushed to Google Sheets!" : "Connected & registered in Google Sheets!");
+          } else if (cloudHas && localHas) {
+            pendingConflict = { cloudData: res.data };
+            const cTests = (res.data.tests || []).length;
+            const lTests = (state.tests || []).length;
+            document.getElementById("conflict-msg").textContent =
+              "Both this browser (" + lTests + " tests) and Google Sheets (" + cTests + " tests) have data for \"" + code.toUpperCase() + "\". Which copy do you want to keep?";
+            openModal("conflict-modal");
+            updateSyncUI("local");
+          } else {
+            lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            updateSyncUI("cloud");
+            showToast("Connected to Google Sheets!");
+          }
+        } catch (err) {
+          lastSyncError = (err && err.message) ? err.message : "Could not reach Apps Script URL";
+          updateSyncUI("error");
+          showToast("Sync Error: " + lastSyncError);
+        }
+      }
+
+      async function pullFromSheet(silent) {
+        if (!isSheetConnected()) return;
+        lastSyncError = "";
+        updateSyncUI("saving");
+        try {
+          const res = await fetchSheetLoad(activeSheetUrl, activeSyncCode);
+          if (res.found && res.data) {
+            applyCloudData(res.data);
+            lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            updateSyncUI("cloud");
+            if (!silent) showToast("Pulled latest data from Google Sheets!");
+          } else {
+            lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            updateSyncUI("cloud");
+            if (!silent) showToast("Connected! No saved data found in Sheet yet.");
+          }
+        } catch (err) {
+          lastSyncError = (err && err.message) ? err.message : "Pull failed";
+          updateSyncUI("error");
+          if (!silent) showToast("Sync Error: " + lastSyncError);
+        }
+      }
+
+      function copyQuickConnectLink() {
+        if (!isSheetConnected()) return;
+        const base = window.location.origin + window.location.pathname;
+        const link = base + "?url=" + encodeURIComponent(activeSheetUrl) + "&code=" + encodeURIComponent(activeSyncCode);
+        copyTextToClipboard(link, "Quick-Connect link copied! Open it in Incognito or any device.");
+      }
+
+      async function initSheetSyncOnBoot() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qUrl = params.get("url");
+          const qCode = params.get("code");
+          if (isValidSheetUrl(qUrl) && normalizeSyncCode(qCode).length >= 3) {
+            saveSyncCredentials(qUrl, normalizeSyncCode(qCode));
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", window.location.pathname);
+            }
+          }
+        } catch (e) { /* ignore */ }
+
+        updateSyncUI();
+        if (isSheetConnected()) {
+          await pullFromSheet(true);
+        }
+      }
+
+      /* ==================== 3. HELPERS & METRICS ==================== */
+      function calcMetrics(t) {
+        const total = Number(t.totalQs) || 1;
+        const correct = Number(t.correct) || 0;
+        const wrong = Number(t.wrong) || 0;
+        const unatt = Math.max(0, total - correct - wrong);
+        const attempted = correct + wrong;
+        const maxMarks = total * 2;
+        const netMarks = (correct * 2) - (wrong * (2 / 3));
+        const netPct = maxMarks > 0 ? (netMarks / maxMarks) * 100 : 0;
+        const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+        return { total: total, correct: correct, wrong: wrong, unatt: unatt, attempted: attempted, maxMarks: maxMarks, netMarks: netMarks, netPct: netPct, accuracy: accuracy };
+      }
+
+      function getChapterStatus(ch) {
+        const count = [ch.r1, ch.r2, ch.r3, ch.notes, ch.pyqs].filter(Boolean).length;
+        if (count === 0) return "Not Started";
+        if (ch.r1 && ch.r2 && (ch.r3 || ch.pyqs)) return "Mastered";
+        return "In Progress";
+      }
+
+      function getBookChapterNames(bookId, chId) {
+        const b = state.syllabus.find(function (x) { return x.id === bookId; });
+        if (!b) return { book: "General", ch: "" };
+        const c = (b.chapters || []).find(function (x) { return x.id === chId; });
+        return { book: "Class " + b.cls + ": " + b.title, ch: c ? c.name : "" };
+      }
+
+      function subjBadgeHtml(subjKey) {
+        const s = SUBJECTS[subjKey] || SUBJECTS.geography;
+        return '<span class="badge ' + s.badge + '">' + s.label + "</span>";
+      }
+
+      function esc(str) {
+        return String(str || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2500);
+      }
+
+      function copyTextToClipboard(text, msg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(msg);
+        } catch (e) {
+          showToast("Select and copy the text manually.");
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark", !!state.darkMode);
+        const moon = document.getElementById("theme-icon-moon");
+        const sun = document.getElementById("theme-icon-sun");
+        if (moon) moon.style.display = state.darkMode ? "none" : "block";
+        if (sun) sun.style.display = state.darkMode ? "block" : "none";
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
+
+      function openConfirm(title, msg, onOk) {
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-msg").textContent = msg;
+        confirmCallback = onOk;
+        openModal("confirm-modal");
+      }
+
+      function isPendingReview(t) {
+        return t.reviewStatus !== "Reviewed" && t.reviewStatus !== "Completed";
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        ["dashboard", "syllabus", "tests", "review"].forEach(function (t) {
+          const sec = document.getElementById("view-" + t);
+          if (sec) sec.classList.toggle("active", t === tab);
+        });
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-nav") === tab);
+        });
+        const titles = { dashboard: "Dashboard", syllabus: "Syllabus", tests: "Tests", review: "Review" };
+        document.getElementById("header-title").textContent = titles[tab] || "Dashboard";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setSubjectFilter(subj) {
+        activeSubject = subj;
+        document.querySelectorAll(".subj-pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-subj") === subj);
+        });
+        renderAll();
+      }
+
+      function populateBooksForSubject(subjSelId, bookSelId, chSelId, selectedBook, selectedCh) {
+        const subj = document.getElementById(subjSelId).value;
+        const bookSel = document.getElementById(bookSelId);
+        const books = state.syllabus.filter(function (b) { return b.subject === subj; });
+        const includeGeneral = bookSelId !== "ct-book";
+        bookSel.innerHTML = (includeGeneral ? '<option value="">-- Full Subject / General --</option>' : "") +
+          books.map(function (b) { return '<option value="' + b.id + '">Class ' + b.cls + ": " + esc(b.title) + "</option>"; }).join("");
+        if (selectedBook && books.some(function (b) { return b.id === selectedBook; })) {
+          bookSel.value = selectedBook;
+        }
+        if (chSelId) populateChapters(bookSelId, chSelId, selectedCh || "");
+      }
+
+      function populateChapters(bookSelId, chSelId, selectedCh) {
+        const bid = document.getElementById(bookSelId).value;
+        const chSel = document.getElementById(chSelId);
+        const book = state.syllabus.find(function (b) { return b.id === bid; });
+        chSel.innerHTML = '<option value="">-- General / Multi-Chapter --</option>' +
+          (book ? (book.chapters || []).map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + "</option>"; }).join("") : "");
+        if (selectedCh) chSel.value = selectedCh;
+      }
+
+      function renderAll() {
+        document.getElementById("target-cutoff-input").value = state.targetCutoff;
+        const pendingCount = state.tests.filter(isPendingReview).length;
+        ["sidebar-pending-badge", "mobile-pending-badge"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = pendingCount;
+            el.style.display = pendingCount > 0 ? "inline-flex" : "none";
+          }
+        });
+        if (activeTab === "dashboard") renderDashboard();
+        if (activeTab === "syllabus") renderSyllabus();
+        if (activeTab === "tests") renderTests();
+        if (activeTab === "review") renderReviewHub();
+      }
+
+      /* ==================== 4. DASHBOARD & PURE SVG CHARTS ==================== */
+      function renderDashboard() {
+        const filteredBooks = activeSubject === "all" ? state.syllabus : state.syllabus.filter(function (b) { return b.subject === activeSubject; });
+        const filteredTests = activeSubject === "all" ? state.tests : state.tests.filter(function (t) { return t.subject === activeSubject; });
+
+        let totalCh = 0, doneCh = 0;
+        filteredBooks.forEach(function (b) {
+          (b.chapters || []).forEach(function (c) {
+            totalCh++;
+            if (getChapterStatus(c) !== "Not Started") doneCh++;
+          });
+        });
+        const sylPct = totalCh ? Math.round((doneCh / totalCh) * 100) : 0;
+        document.getElementById("kpi-syl-pct").textContent = sylPct + "%";
+        document.getElementById("kpi-syl-sub").textContent = doneCh + " / " + totalCh + " chapters";
+        document.getElementById("kpi-syl-bar").style.width = sylPct + "%";
+
+        const totalT = filteredTests.length;
+        const dC = filteredTests.filter(function (t) { return t.type === "daily"; }).length;
+        const cC = filteredTests.filter(function (t) { return t.type === "chapter"; }).length;
+        const sC = filteredTests.filter(function (t) { return t.type === "subject"; }).length;
+        document.getElementById("kpi-tests-count").textContent = totalT;
+        document.getElementById("kpi-tests-sub").textContent = "D: " + dC + " · Ch: " + cC + " · Subj: " + sC;
+
+        let sumPct = 0, sumCor = 0, sumAtt = 0;
+        filteredTests.forEach(function (t) {
+          const m = calcMetrics(t);
+          sumPct += m.netPct;
+          sumCor += m.correct;
+          sumAtt += m.attempted;
+        });
+        const avgNet = totalT ? (sumPct / totalT) : 0;
+        const acc = sumAtt ? (sumCor / sumAtt) * 100 : 0;
+
+        const avgEl = document.getElementById("kpi-avg-score");
+        avgEl.textContent = avgNet.toFixed(1) + "%";
+        avgEl.style.color = totalT === 0 ? "var(--text)" : (avgNet >= state.targetCutoff ? "var(--success)" : "var(--warning)");
+        document.getElementById("kpi-avg-sub").textContent = "Target: " + state.targetCutoff + "%";
+
+        document.getElementById("kpi-accuracy").textContent = acc.toFixed(1) + "%";
+        document.getElementById("kpi-accuracy-sub").textContent = sumCor + " / " + sumAtt + " attempted";
+        document.getElementById("kpi-pending").textContent = filteredTests.filter(isPendingReview).length;
+
+        const sumContainer = document.getElementById("subject-summary-container");
+        if (activeSubject === "all") {
+          sumContainer.style.display = "grid";
+          sumContainer.innerHTML = SUBJECT_KEYS.map(function (key) {
+            const s = SUBJECTS[key];
+            const sBooks = state.syllabus.filter(function (b) { return b.subject === key; });
+            let sTot = 0, sDone = 0;
+            sBooks.forEach(function (b) { (b.chapters || []).forEach(function (c) { sTot++; if (getChapterStatus(c) !== "Not Started") sDone++; }); });
+            const sPct = sTot ? Math.round((sDone / sTot) * 100) : 0;
+            const sTests = state.tests.filter(function (t) { return t.subject === key; });
+            const sAvg = sTests.length ? (sTests.reduce(function (a, t) { return a + calcMetrics(t).netPct; }, 0) / sTests.length).toFixed(1) + "%" : "—";
+            return '<button type="button" class="subj-sum-card" data-action="set-subject" data-subj="' + key + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">' +
+              '<span class="badge ' + s.badge + '">' + s.label + "</span>" +
+              '<span style="font-size:12px;font-weight:800;color:var(--text);">' + sPct + "%</span></div>" +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + sPct + "%;background:" + s.color + ';"></div></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);width:100%;">' +
+              "<span>" + sDone + "/" + sTot + " ch</span><span>Avg: <strong style=\"color:var(--text);\">" + sAvg + "</strong></span></div></button>";
+          }).join("");
+        } else {
+          sumContainer.style.display = "none";
+        }
+
+        renderTrendSVG(filteredTests);
+        renderMistakesDonutSVG(filteredTests);
+        renderBooksBarSVG();
+      }
+
+      function renderTrendSVG(filteredTests) {
+        const container = document.getElementById("chart-trend");
+        const filter = document.getElementById("trend-filter").value;
+        const list = filteredTests
+          .filter(function (t) { return filter === "all" || t.type === filter; })
+          .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">Log a test to see your Score % &amp; Accuracy % trend chart.</div>';
+          return;
+        }
+
+        const W = 500, H = 190, padL = 32, padR = 14, padT = 14, padB = 26;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const xStep = list.length > 1 ? plotW / (list.length - 1) : 0;
+        function getX(i) { return list.length > 1 ? padL + i * xStep : padL + plotW / 2; }
+        function getY(val) { return padT + plotH - (Math.max(0, Math.min(100, val)) / 100) * plotH; }
+
+        const netPts = list.map(function (t, i) { return getX(i).toFixed(1) + "," + getY(calcMetrics(t).netPct).toFixed(1); }).join(" ");
+        const accPts = list.map(function (t, i) { return getX(i).toFixed(1) + "," + getY(calcMetrics(t).accuracy).toFixed(1); }).join(" ");
+        const cutoffY = getY(state.targetCutoff).toFixed(1);
+
+        let gridHtml = "";
+        [0, 25, 50, 75, 100].forEach(function (v) {
+          const y = getY(v).toFixed(1);
+          gridHtml += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>';
+          gridHtml += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + v + "</text>";
+        });
+
+        let dotsHtml = "";
+        list.forEach(function (t, i) {
+          const m = calcMetrics(t);
+          const x = getX(i).toFixed(1);
+          dotsHtml += '<circle cx="' + x + '" cy="' + getY(m.netPct).toFixed(1) + '" r="4" fill="#6366f1"><title>' + esc(t.title) + ": Net " + m.netPct.toFixed(1) + "%</title></circle>";
+          dotsHtml += '<circle cx="' + x + '" cy="' + getY(m.accuracy).toFixed(1) + '" r="3.5" fill="#10b981"><title>' + esc(t.title) + ": Acc " + m.accuracy.toFixed(1) + "%</title></circle>";
+          if (list.length <= 7 || i % Math.ceil(list.length / 5) === 0 || i === list.length - 1) {
+            dotsHtml += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">' + esc(String(t.date || "").slice(5)) + "</text>";
+          }
+        });
+
+        container.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;max-height:210px;">' +
+          gridHtml +
+          '<line x1="' + padL + '" y1="' + cutoffY + '" x2="' + (W - padR) + '" y2="' + cutoffY + '" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5,4"/>' +
+          (list.length > 1 ? '<polyline fill="none" stroke="#10b981" stroke-width="2" points="' + accPts + '"/>' : "") +
+          (list.length > 1 ? '<polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="' + netPts + '"/>' : "") +
+          dotsHtml + "</svg>";
+      }
+
+      function renderMistakesDonutSVG(filteredTests) {
+        const container = document.getElementById("chart-mistakes");
+        const filteredMistakes = activeSubject === "all" ? state.mistakes : state.mistakes.filter(function (m) { return m.subject === activeSubject; });
+        const colors = ["#6366f1", "#f59e0b", "#f43f5e", "#38bdf8", "#10b981"];
+        const counts = MISTAKE_TYPES.map(function (type, idx) {
+          const c1 = filteredTests.filter(function (t) { return (t.mistakes || []).indexOf(type) >= 0; }).length;
+          const c2 = filteredMistakes.filter(function (m) { return m.type === type; }).length;
+          return { type: type, color: colors[idx % colors.length], count: c1 + c2 };
+        }).filter(function (c) { return c.count > 0; });
+
+        const total = counts.reduce(function (s, c) { return s + c.count; }, 0);
+        if (total === 0) {
+          container.innerHTML = '<div class="empty-state">Tag mistakes in tests or your Mistake Notebook to see root causes.</div>';
+          return;
+        }
+
+        const R = 52, C = 2 * Math.PI * R;
+        let offset = 0;
+        const slices = counts.map(function (item) {
+          const dash = (item.count / total) * C;
+          const el = '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="' + item.color + '" stroke-width="18" stroke-dasharray="' + dash.toFixed(2) + " " + (C - dash).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 70 70)"><title>' + esc(item.type) + ": " + item.count + "</title></circle>";
+          offset += dash;
+          return el;
+        }).join("");
+
+        const legend = counts.map(function (item) {
+          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:' + item.color + ';"></span>' + esc(item.type) + "</span><strong>" + item.count + "</strong></div>";
+        }).join("");
+
+        container.innerHTML = '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">' +
+          '<svg viewBox="0 0 140 140" style="width:136px;height:136px;flex-shrink:0;">' + slices +
+          '<text x="70" y="68" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text)">' + total + "</text>" +
+          '<text x="70" y="83" text-anchor="middle" font-size="10" fill="var(--text-muted)">Tags</text></svg>' +
+          '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px;">' + legend + "</div></div>";
+      }
+
+      function renderBooksBarSVG() {
+        const container = document.getElementById("chart-books");
+        const titleEl = document.getElementById("books-chart-title");
+        const subEl = document.getElementById("books-chart-sub");
+
+        let items = [];
+        if (activeSubject === "all") {
+          titleEl.textContent = "Subject-wise Syllabus Completion vs Avg Test Score";
+          subEl.textContent = "Tap any subject pill above to drill down into individual NCERT books";
+          items = SUBJECT_KEYS.map(function (key) {
+            const s = SUBJECTS[key];
+            const books = state.syllabus.filter(function (b) { return b.subject === key; });
+            let tot = 0, done = 0;
+            books.forEach(function (b) { (b.chapters || []).forEach(function (c) { tot++; if (getChapterStatus(c) !== "Not Started") done++; }); });
+            const tests = state.tests.filter(function (t) { return t.subject === key; });
+            const avg = tests.length ? tests.reduce(function (a, t) { return a + calcMetrics(t).netPct; }, 0) / tests.length : 0;
+            return { label: s.label, title: s.label, sylPct: tot ? (done / tot) * 100 : 0, avgScore: avg };
+          });
+        } else {
+          const s = SUBJECTS[activeSubject];
+          titleEl.textContent = s.label + " — Book-wise Syllabus vs Avg Test Score";
+          subEl.textContent = "All NCERT " + s.label + " books";
+          items = state.syllabus.filter(function (b) { return b.subject === activeSubject; }).map(function (b) {
+            const chs = b.chapters || [];
+            const done = chs.filter(function (c) { return getChapterStatus(c) !== "Not Started"; }).length;
+            const bTests = state.tests.filter(function (t) { return t.bookId === b.id; });
+            const avg = bTests.length ? bTests.reduce(function (a, t) { return a + calcMetrics(t).netPct; }, 0) / bTests.length : 0;
+            return { label: b.short || ("C" + b.cls), title: "Class " + b.cls + ": " + b.title, sylPct: chs.length ? (done / chs.length) * 100 : 0, avgScore: avg };
+          });
+        }
+
+        const W = 620, H = 190, padL = 32, padR = 12, padT = 14, padB = 28;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const groupW = plotW / Math.max(items.length, 1);
+        const barW = Math.min(24, groupW * 0.32);
+
+        let grid = "";
+        [0, 50, 100].forEach(function (v) {
+          const y = padT + plotH - (v / 100) * plotH;
+          grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>';
+          grid += '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + v + "%</text>";
+        });
+
+        const bars = items.map(function (item, i) {
+          const cx = padL + i * groupW + groupW / 2;
+          const h1 = (item.sylPct / 100) * plotH;
+          const h2 = (Math.max(0, Math.min(100, item.avgScore)) / 100) * plotH;
+          return '<rect x="' + (cx - barW - 1.5).toFixed(1) + '" y="' + (padT + plotH - h1).toFixed(1) + '" width="' + barW + '" height="' + h1.toFixed(1) + '" rx="3" fill="#6366f1"><title>' + esc(item.title) + ": Syllabus " + item.sylPct.toFixed(0) + "%</title></rect>" +
+            '<rect x="' + (cx + 1.5).toFixed(1) + '" y="' + (padT + plotH - h2).toFixed(1) + '" width="' + barW + '" height="' + h2.toFixed(1) + '" rx="3" fill="#10b981"><title>' + esc(item.title) + ": Avg Test " + item.avgScore.toFixed(1) + "%</title></rect>" +
+            '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-muted)">' + esc(item.label) + "</text>";
+        }).join("");
+
+        container.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;min-width:380px;height:auto;max-height:205px;">' + grid + bars + "</svg>";
+      }
+
+      /* ==================== 5. SYLLABUS RENDER & MODALS ==================== */
+      const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+      const ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+      function renderSyllabus() {
+        const q = document.getElementById("syl-search").value.toLowerCase().trim();
+        const clsF = document.getElementById("syl-class-filter").value;
+        const container = document.getElementById("syllabus-list");
+
+        let html = "";
+        state.syllabus.forEach(function (book) {
+          if (activeSubject !== "all" && book.subject !== activeSubject) return;
+          if (clsF !== "all" && String(book.cls) !== clsF) return;
+          if (highYieldOnly && !book.highYield) return;
+
+          const allChapters = book.chapters || [];
+          const bookTitleMatch = q && (book.title + " class " + book.cls).toLowerCase().indexOf(q) >= 0;
+          const chapters = allChapters.filter(function (ch) {
+            if (!q || bookTitleMatch) return true;
+            return ch.name.toLowerCase().indexOf(q) >= 0;
+          });
+          if (q && !chapters.length && !bookTitleMatch) return;
+
+          const doneCount = allChapters.filter(function (c) { return getChapterStatus(c) !== "Not Started"; }).length;
+          const pct = allChapters.length ? Math.round((doneCount / allChapters.length) * 100) : 0;
+          const isCollapsed = collapsedBooks[book.id] !== undefined ? collapsedBooks[book.id] : (activeSubject === "all" && !q);
+
+          const chHtml = chapters.length
+            ? chapters.map(function (ch) {
+                const st = getChapterStatus(ch);
+                const stClass = st === "Mastered" ? "badge-success" : (st === "In Progress" ? "badge-info" : "badge-neutral");
+                const chTests = state.tests.filter(function (t) { return t.chapterId === ch.id; });
+                const avg = chTests.length ? (chTests.reduce(function (s, t) { return s + calcMetrics(t).netPct; }, 0) / chTests.length) : null;
+
+                const boxes = [["r1", "R1"], ["r2", "R2"], ["r3", "R3"], ["notes", "Notes"], ["pyqs", "PYQs"]].map(function (pair) {
+                  return '<label class="chk-label"><input type="checkbox" data-ch-check="1" data-book="' + book.id + '" data-ch="' + ch.id + '" data-key="' + pair[0] + '"' + (ch[pair[0]] ? " checked" : "") + " />" + pair[1] + "</label>";
+                }).join("");
+
+                return '<div class="chapter-row"><div><div class="chapter-name">' + esc(ch.name) + '</div>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="badge ' + stClass + '">' + st + "</span>" +
+                  (avg !== null ? '<span class="badge ' + (avg >= state.targetCutoff ? "badge-success" : "badge-danger") + '">' + chTests.length + " Test" + (chTests.length > 1 ? "s" : "") + " · " + avg.toFixed(0) + "%</span>" : "") +
+                  '</div></div><div class="chapter-controls"><div class="chk-group">' + boxes +
+                  '</div><div class="chapter-btns">' +
+                  '<button type="button" class="btn btn-secondary btn-xs" data-action="quick-test" data-subj="' + book.subject + '" data-book="' + book.id + '" data-ch="' + ch.id + '">+ Test</button>' +
+                  '<button type="button" class="icon-btn icon-btn-sm" title="Edit / Rename Chapter" aria-label="Edit Chapter" data-action="edit-chapter" data-book="' + book.id + '" data-ch="' + ch.id + '">' + ICON_EDIT + "</button>" +
+                  '<button type="button" class="icon-btn icon-btn-sm icon-btn-danger" title="Delete Chapter" aria-label="Delete Chapter" data-action="delete-chapter" data-book="' + book.id + '" data-ch="' + ch.id + '">' + ICON_TRASH + "</button>" +
+                  "</div></div></div>";
+              }).join("")
+            : '<div class="empty-state" style="padding:16px 12px;">No chapters in this book yet. Tap "+ Add Chapter to this Book" below.</div>';
+
+          html += '<div class="book-card"><button type="button" class="book-header" data-action="toggle-book" data-book="' + book.id + '">' +
+            '<div class="book-header-top"><div class="book-title-wrap">' + subjBadgeHtml(book.subject) +
+            '<span class="badge badge-neutral">Class ' + book.cls + "</span>" +
+            '<span class="book-title">' + esc(book.title) + "</span>" +
+            (book.highYield ? '<span class="badge badge-warning">High-Yield</span>' : "") +
+            '</div><span style="font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap;">' + doneCount + "/" + allChapters.length + " (" + pct + "%) " + (isCollapsed ? "▸" : "▾") + "</span></div>" +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + "%;background:" + (SUBJECTS[book.subject] ? SUBJECTS[book.subject].color : "var(--primary)") + ';"></div></div></button>' +
+            '<div class="book-body ' + (isCollapsed ? "collapsed" : "") + '">' +
+              '<div class="book-manage-bar">' +
+                '<span class="book-manage-label">Manage Book</span>' +
+                '<div class="book-manage-actions">' +
+                  '<button type="button" class="btn btn-secondary btn-xs" data-action="edit-book" data-book="' + book.id + '">Edit Book</button>' +
+                  '<button type="button" class="btn btn-danger-soft btn-xs" data-action="delete-book" data-book="' + book.id + '">Delete Book</button>' +
+                "</div>" +
+              "</div>" +
+              chHtml +
+              '<div class="book-footer-bar">' +
+                '<button type="button" class="btn btn-secondary btn-xs" data-action="add-chapter-to-book" data-subj="' + book.subject + '" data-book="' + book.id + '">+ Add Chapter to this Book</button>' +
+              "</div>" +
+            "</div></div>";
+        });
+
+        container.innerHTML = html || '<div class="card empty-state">No NCERT books/chapters match your filters.</div>';
+      }
+
+      function openTopicModal(preSubj, preBook, editChId) {
+        const subj = preSubj || (activeSubject === "all" ? "geography" : activeSubject);
+        document.getElementById("ct-subject").value = subj;
+        populateBooksForSubject("ct-subject", "ct-book", null, preBook || "", "");
+
+        if (editChId && preBook) {
+          const b = state.syllabus.find(function (x) { return x.id === preBook; });
+          const ch = b && (b.chapters || []).find(function (c) { return c.id === editChId; });
+          if (!ch) return;
+          document.getElementById("topic-modal-title").textContent = "Edit / Move Chapter";
+          document.getElementById("ct-save-btn").textContent = "Save Changes";
+          document.getElementById("ct-orig-book").value = preBook;
+          document.getElementById("ct-edit-ch").value = editChId;
+          document.getElementById("ct-single-wrap").style.display = "block";
+          document.getElementById("ct-bulk-wrap").style.display = "none";
+          document.getElementById("ct-name-single").value = ch.name;
+        } else {
+          document.getElementById("topic-modal-title").textContent = "Add Chapter / Topic";
+          document.getElementById("ct-save-btn").textContent = "Add Chapter(s)";
+          document.getElementById("ct-orig-book").value = "";
+          document.getElementById("ct-edit-ch").value = "";
+          document.getElementById("ct-single-wrap").style.display = "none";
+          document.getElementById("ct-bulk-wrap").style.display = "block";
+          document.getElementById("ct-name-bulk").value = "";
+        }
+        openModal("topic-modal");
+      }
+
+      function openBookModal(editBookId) {
+        document.getElementById("book-form").reset();
+        document.getElementById("bk-id").value = editBookId || "";
+
+        if (editBookId) {
+          const b = state.syllabus.find(function (x) { return x.id === editBookId; });
+          if (!b) return;
+          document.getElementById("book-modal-title").textContent = "Edit Book";
+          document.getElementById("bk-save-btn").textContent = "Save Book";
+          document.getElementById("bk-subject").value = b.subject;
+          document.getElementById("bk-cls").value = String(b.cls);
+          document.getElementById("bk-title").value = b.title;
+          document.getElementById("bk-hy").checked = !!b.highYield;
+          document.getElementById("bk-chapters-wrap").style.display = "none";
+        } else {
+          document.getElementById("book-modal-title").textContent = "Add NCERT / Reference Book";
+          document.getElementById("bk-save-btn").textContent = "Add Book";
+          document.getElementById("bk-subject").value = activeSubject === "all" ? "geography" : activeSubject;
+          document.getElementById("bk-cls").value = "6";
+          document.getElementById("bk-hy").checked = false;
+          document.getElementById("bk-chapters-wrap").style.display = "block";
+          document.getElementById("bk-chapters").value = "";
+        }
+        openModal("book-modal");
+      }
+
+      /* ==================== 6. TEST SERIES RENDER & MODAL ==================== */
+      function renderTests() {
+        const q = document.getElementById("test-search").value.toLowerCase().trim();
+        const sort = document.getElementById("test-sort").value;
+        const list = state.tests.filter(function (t) {
+          if (activeSubject !== "all" && t.subject !== activeSubject) return false;
+          if (activeTestSubTab !== "all" && t.type !== activeTestSubTab) return false;
+          if (q) {
+            const names = getBookChapterNames(t.bookId, t.chapterId);
+            if ((t.title + " " + (t.source || "") + " " + names.book + " " + names.ch).toLowerCase().indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (sort === "date-desc") return String(b.date).localeCompare(String(a.date));
+          if (sort === "date-asc") return String(a.date).localeCompare(String(b.date));
+          if (sort === "score-desc") return calcMetrics(b).netPct - calcMetrics(a).netPct;
+          return calcMetrics(a).netPct - calcMetrics(b).netPct;
+        });
+
+        const container = document.getElementById("tests-list");
+        if (!list.length) {
+          container.innerHTML = '<div class="card empty-state"><p style="margin-bottom:12px;">No tests logged in this view yet.</p><button type="button" class="btn btn-primary btn-sm" data-action="open-test-modal">+ Log Your First Test</button></div>';
+          return;
+        }
+
+        const typeLabels = { daily: ["Daily 30Q", "badge-info"], chapter: ["Chapter 50Q", "badge-primary"], subject: ["Subject 50Q", "badge-warning"] };
+        container.innerHTML = list.map(function (t) {
+          const m = calcMetrics(t);
+          const names = getBookChapterNames(t.bookId, t.chapterId);
+          const pass = m.netPct >= state.targetCutoff;
+          const reviewed = !isPendingReview(t);
+          const cl = t.checklist || {};
+          const clDone = [cl.wrong, cl.guess, cl.notes, cl.ncert].filter(Boolean).length;
+          const tl = typeLabels[t.type] || typeLabels.daily;
+
+          return '<div class="test-card"><div class="test-card-top"><div style="min-width:0;">' +
+            '<div class="test-meta">' + subjBadgeHtml(t.subject) + '<span class="badge ' + tl[1] + '">' + tl[0] + "</span><span>" + esc(t.date) + "</span>" +
+            (t.timeMins ? "<span>· " + t.timeMins + "m</span>" : "") +
+            (t.source ? "<span>· " + esc(t.source) + "</span>" : "") +
+            '</div><div class="test-title">' + esc(t.title) + '</div>' +
+            '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + esc(names.book) + (names.ch ? " → " + esc(names.ch) : "") + "</div></div>" +
+            '<span class="badge ' + (pass ? "badge-success" : "badge-danger") + '">' + m.netPct.toFixed(1) + "%</span></div>" +
+            '<div class="test-stats-strip">' +
+            '<div><div class="stat-mini-label">Net Marks</div><div class="stat-mini-val">' + m.netMarks.toFixed(2) + "/" + m.maxMarks + "</div></div>" +
+            '<div><div class="stat-mini-label">C / W / U</div><div class="stat-mini-val"><span style="color:var(--success);">' + m.correct + '</span>/<span style="color:var(--danger);">' + m.wrong + "</span>/" + m.unatt + "</div></div>" +
+            '<div><div class="stat-mini-label">Accuracy</div><div class="stat-mini-val">' + m.accuracy.toFixed(0) + "%</div></div>" +
+            '<div><div class="stat-mini-label">Checklist</div><div class="stat-mini-val">' + clDone + "/4</div></div></div>" +
+            (t.notes ? '<div style="font-size:12.5px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:var(--radius-sm);">' + esc(t.notes) + "</div>" : "") +
+            '<div class="test-actions"><button type="button" class="badge ' + (reviewed ? "badge-success" : "badge-warning") + '" style="cursor:pointer;" data-action="toggle-test-review" data-id="' + t.id + '">' + (reviewed ? "✓ Reviewed" : "Pending Review") + "</button>" +
+            '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-secondary btn-sm" data-action="edit-test" data-id="' + t.id + '">Edit</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-test" data-id="' + t.id + '">Delete</button></div></div></div>';
+        }).join("");
+      }
+
+      function renderMistakeChips(selected) {
+        const sel = Array.isArray(selected) ? selected : [];
+        document.getElementById("t-mistakes-chips").innerHTML = MISTAKE_TYPES.map(function (cat) {
+          return '<button type="button" class="tag-chip ' + (sel.indexOf(cat) >= 0 ? "selected" : "") + '" data-action="toggle-chip" data-cat="' + esc(cat) + '">' + esc(cat) + "</button>";
+        }).join("");
+      }
+
+      function recalcTest() {
+        const total = Number(document.getElementById("t-total").value) || 0;
+        const correct = Number(document.getElementById("t-correct").value) || 0;
+        const wrong = Number(document.getElementById("t-wrong").value) || 0;
+        const invalid = (correct + wrong) > total;
+        document.getElementById("t-calc-error").style.display = invalid ? "block" : "none";
+        document.getElementById("t-save-btn").disabled = invalid;
+
+        const m = calcMetrics({ totalQs: total, correct: correct, wrong: wrong });
+        document.getElementById("calc-unatt").textContent = m.unatt;
+        document.getElementById("calc-net").textContent = m.netMarks.toFixed(2) + " / " + m.maxMarks;
+        document.getElementById("calc-pct").textContent = m.netPct.toFixed(1) + "%";
+        document.getElementById("calc-acc").textContent = m.accuracy.toFixed(0) + "%";
+      }
+
+      function openTestModal(editId, preSubj, preBook, preCh) {
+        document.getElementById("test-form").reset();
+        document.getElementById("t-id").value = editId || "";
+
+        if (editId) {
+          const t = state.tests.find(function (x) { return x.id === editId; });
+          if (!t) return;
+          document.getElementById("test-modal-title").textContent = "Edit / Review Test";
+          document.getElementById("t-subject").value = t.subject || "geography";
+          populateBooksForSubject("t-subject", "t-book", "t-chapter", t.bookId || "", t.chapterId || "");
+          document.getElementById("t-type").value = t.type;
+          document.getElementById("t-date").value = t.date;
+          document.getElementById("t-time").value = t.timeMins || "";
+          document.getElementById("t-title").value = t.title;
+          document.getElementById("t-source").value = t.source || "";
+          document.getElementById("t-total").value = t.totalQs;
+          document.getElementById("t-correct").value = t.correct;
+          document.getElementById("t-wrong").value = t.wrong;
+          document.getElementById("t-review-status").value = isPendingReview(t) ? "Pending Review" : "Reviewed";
+          const cl = t.checklist || {};
+          document.getElementById("rc-wrong").checked = !!cl.wrong;
+          document.getElementById("rc-guess").checked = !!cl.guess;
+          document.getElementById("rc-notes").checked = !!cl.notes;
+          document.getElementById("rc-ncert").checked = !!cl.ncert;
+          document.getElementById("t-notes").value = t.notes || "";
+          renderMistakeChips(t.mistakes || []);
+        } else {
+          document.getElementById("test-modal-title").textContent = "Log UPSC Prelims Test";
+          const defaultSubj = preSubj || (activeSubject === "all" ? "geography" : activeSubject);
+          document.getElementById("t-subject").value = defaultSubj;
+          populateBooksForSubject("t-subject", "t-book", "t-chapter", preBook || "", preCh || "");
+          document.getElementById("t-date").value = new Date().toISOString().slice(0, 10);
+          document.getElementById("t-type").value = "daily";
+          document.getElementById("t-total").value = 30;
+          renderMistakeChips([]);
+        }
+        recalcTest();
+        openModal("test-modal");
+      }
+
+      /* ==================== 7. REVIEW HUB & MISTAKE NOTEBOOK ==================== */
+      function renderReviewHub() {
+        const pending = state.tests.filter(function (t) {
+          return (activeSubject === "all" || t.subject === activeSubject) && isPendingReview(t);
+        });
+        document.getElementById("pending-queue-badge").textContent = pending.length;
+        document.getElementById("pending-reviews-list").innerHTML = pending.length
+          ? pending.map(function (t) {
+              const m = calcMetrics(t);
+              return '<div class="queue-item"><div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">' +
+                subjBadgeHtml(t.subject) + '<span style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(t.title) + "</span></div>" +
+                '<div style="font-size:11.5px;color:var(--text-muted);">' + esc(t.date) + " · Net " + m.netPct.toFixed(1) + "%</div></div>" +
+                '<div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="btn btn-success-soft btn-sm" data-action="toggle-test-review" data-id="' + t.id + '">Complete Review</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-test" data-id="' + t.id + '">Edit</button></div></div>';
+            }).join("")
+          : '<div class="empty-state">All logged tests are reviewed!</div>';
+
+        const weak = [];
+        state.syllabus
+          .filter(function (b) { return activeSubject === "all" || b.subject === activeSubject; })
+          .forEach(function (b) {
+            (b.chapters || []).forEach(function (c) {
+              const chT = state.tests.filter(function (t) { return t.chapterId === c.id; });
+              if (!chT.length) return;
+              const avg = chT.reduce(function (s, t) { return s + calcMetrics(t).netPct; }, 0) / chT.length;
+              if (avg < state.targetCutoff) weak.push({ book: b, ch: c, avg: avg });
+            });
+          });
+        weak.sort(function (a, b) { return a.avg - b.avg; });
+
+        document.getElementById("weak-radar-badge").textContent = weak.length;
+        document.getElementById("weak-areas-list").innerHTML = weak.length
+          ? weak.map(function (w) {
+              return '<div class="queue-item"><div style="min-width:0;"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(w.ch.name) + "</div>" +
+                '<div style="font-size:11.5px;color:var(--text-muted);">' + SUBJECTS[w.book.subject].label + " · Class " + w.book.cls + "</div></div>" +
+                '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="badge badge-danger">' + w.avg.toFixed(1) + "%</span>" +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="quick-test" data-subj="' + w.book.subject + '" data-book="' + w.book.id + '" data-ch="' + w.ch.id + '">Re-test</button></div></div>';
+            }).join("")
+          : '<div class="empty-state">No chapters scoring below ' + state.targetCutoff + "% cutoff.</div>";
+
+        renderMistakes();
+      }
+
+      function renderMistakes() {
+        const q = document.getElementById("mistake-search").value.toLowerCase().trim();
+        const typeF = document.getElementById("mistake-type-filter").value;
+        const statusF = document.getElementById("mistake-status-filter").value;
+
+        const list = state.mistakes.filter(function (m) {
+          if (activeSubject !== "all" && m.subject !== activeSubject) return false;
+          if (typeF !== "all" && m.type !== typeF) return false;
+          if (statusF === "pending" && m.mastered) return false;
+          if (statusF === "mastered" && !m.mastered) return false;
+          if (q && (m.question + " " + m.fact).toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+
+        const container = document.getElementById("mistakes-list");
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No mistakes logged yet.</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (m) {
+          const names = getBookChapterNames(m.bookId, m.chapterId);
+          return '<div class="mistake-card ' + (m.mastered ? "mastered" : "") + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + subjBadgeHtml(m.subject) +
+            '<span class="badge badge-primary">' + esc(m.type) + "</span>" +
+            '<span style="font-size:11px;color:var(--text-muted);">' + esc(m.date) + "</span></div>" +
+            '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="btn btn-sm ' + (m.mastered ? "btn-success-soft" : "btn-secondary") + '" data-action="toggle-mistake" data-id="' + m.id + '">' + (m.mastered ? "✓ Mastered" : "Mastered") + "</button>" +
+            '<button type="button" class="btn btn-sm btn-secondary" data-action="edit-mistake" data-id="' + m.id + '">Edit</button>' +
+            '<button type="button" class="btn btn-sm btn-danger-soft" data-action="delete-mistake" data-id="' + m.id + '">✕</button></div></div>' +
+            '<div style="font-size:11.5px;color:var(--text-muted);font-weight:600;">' + esc(names.book) + (names.ch ? " → " + esc(names.ch) : "") + "</div>" +
+            '<div style="font-size:13px;"><strong>Mistake:</strong> ' + esc(m.question) + "</div>" +
+            '<div class="mistake-fact"><strong>NCERT Fact:</strong> ' + esc(m.fact) + "</div></div>";
+        }).join("");
+      }
+
+      function openMistakeModal(editId) {
+        document.getElementById("m-id").value = editId || "";
+        if (editId) {
+          const m = state.mistakes.find(function (x) { return x.id === editId; });
+          if (!m) return;
+          document.getElementById("mistake-modal-title").textContent = "Edit Mistake";
+          document.getElementById("m-subject").value = m.subject || "geography";
+          populateBooksForSubject("m-subject", "m-book", "m-chapter", m.bookId || "", m.chapterId || "");
+          document.getElementById("m-date").value = m.date;
+          document.getElementById("m-type").value = m.type;
+          document.getElementById("m-question").value = m.question;
+          document.getElementById("m-fact").value = m.fact;
+        } else {
+          document.getElementById("mistake-modal-title").textContent = "Add to Mistake Notebook";
+          document.getElementById("m-subject").value = activeSubject === "all" ? "geography" : activeSubject;
+          populateBooksForSubject("m-subject", "m-book", "m-chapter", "", "");
+          document.getElementById("m-date").value = new Date().toISOString().slice(0, 10);
+          document.getElementById("m-type").value = "Conceptual Gap";
+          document.getElementById("m-question").value = "";
+          document.getElementById("m-fact").value = "";
+        }
+        openModal("mistake-modal");
+      }
+
+      /* ==================== 8. EXPORT / IMPORT ==================== */
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "upsc_ncert_backup_" + new Date().toISOString().slice(0, 10) + ".json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("JSON backup downloaded!");
+      }
+
+      function exportTestsCSV() {
+        if (!state.tests.length) { showToast("No tests to export."); return; }
+        const headers = ["Date", "Subject", "Type", "Title", "Book", "Chapter", "Source", "TimeMins", "TotalQs", "Correct", "Wrong", "Unattempted", "NetMarks", "MaxMarks", "ScorePct", "AccuracyPct", "ReviewStatus"];
+        const rows = state.tests.map(function (t) {
+          const m = calcMetrics(t);
+          const names = getBookChapterNames(t.bookId, t.chapterId);
+          return [
+            t.date, t.subject, t.type,
+            "\"" + String(t.title || "").replace(/"/g, "\"\"") + "\"",
+            "\"" + names.book + "\"",
+            "\"" + names.ch + "\"",
+            "\"" + String(t.source || "").replace(/"/g, "\"\"") + "\"",
+            t.timeMins || "", m.total, m.correct, m.wrong, m.unatt,
+            m.netMarks.toFixed(2), m.maxMarks, m.netPct.toFixed(1), m.accuracy.toFixed(1), t.reviewStatus
+          ].join(",");
+        });
+        const blob = new Blob([[headers.join(",")].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "upsc_ncert_tests_" + new Date().toISOString().slice(0, 10) + ".csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV exported!");
+      }
+
+      /* ==================== 9. EVENT DELEGATION & BOOT ==================== */
+      document.addEventListener("DOMContentLoaded", function () {
+        try {
+          state = loadLocalState();
+          activeSheetUrl = safeGetStorage(SYNC_URL_KEY) || DEFAULT_SHEET_SYNC_URL || "";
+          activeSyncCode = safeGetStorage(SYNC_CODE_KEY) || "";
+
+          // Global Click Delegation
+          document.addEventListener("click", function (e) {
+            const target = e.target.closest("[data-action]");
+            if (!target) {
+              if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+                e.target.classList.remove("open");
+              }
+              return;
+            }
+            const action = target.getAttribute("data-action");
+
+            if (action === "switch-tab") {
+              switchTab(target.getAttribute("data-tab"));
+            } else if (action === "set-subject") {
+              setSubjectFilter(target.getAttribute("data-subj"));
+            } else if (action === "toggle-theme") {
+              state.darkMode = !state.darkMode;
+              applyTheme();
+              saveState();
+              if (activeTab === "dashboard") renderDashboard();
+              showToast(state.darkMode ? "Dark mode enabled" : "Light mode enabled");
+            } else if (action === "open-modal") {
+              openModal(target.getAttribute("data-modal"));
+            } else if (action === "close-modal") {
+              closeModal(target.getAttribute("data-modal"));
+            } else if (action === "open-test-modal") {
+              openTestModal(null, "", "", "");
+            } else if (action === "quick-test") {
+              openTestModal(null, target.getAttribute("data-subj"), target.getAttribute("data-book"), target.getAttribute("data-ch"));
+            } else if (action === "edit-test") {
+              openTestModal(target.getAttribute("data-id"), "", "", "");
+            } else if (action === "delete-test") {
+              const id = target.getAttribute("data-id");
+              openConfirm("Delete Test?", "This test log will be permanently removed.", function () {
+                state.tests = state.tests.filter(function (t) { return t.id !== id; });
+                saveState();
+                renderAll();
+                showToast("Test deleted");
+              });
+            } else if (action === "toggle-test-review") {
+              const id = target.getAttribute("data-id");
+              const t = state.tests.find(function (x) { return x.id === id; });
+              if (t) {
+                t.reviewStatus = isPendingReview(t) ? "Reviewed" : "Pending Review";
+                saveState();
+                renderAll();
+                showToast("Marked as " + t.reviewStatus);
+              }
+            } else if (action === "toggle-chip") {
+              target.classList.toggle("selected");
+            } else if (action === "toggle-hy") {
+              highYieldOnly = !highYieldOnly;
+              target.classList.toggle("active", highYieldOnly);
+              renderSyllabus();
+            } else if (action === "toggle-book") {
+              const bid = target.getAttribute("data-book");
+              const currentlyCollapsed = collapsedBooks[bid] !== undefined ? collapsedBooks[bid] : (activeSubject === "all" && !document.getElementById("syl-search").value.trim());
+              collapsedBooks[bid] = !currentlyCollapsed;
+              renderSyllabus();
+            } else if (action === "open-topic-modal") {
+              openTopicModal("", "", "");
+            } else if (action === "add-chapter-to-book") {
+              openTopicModal(target.getAttribute("data-subj"), target.getAttribute("data-book"), "");
+            } else if (action === "edit-chapter") {
+              const bid = target.getAttribute("data-book");
+              const cid = target.getAttribute("data-ch");
+              const b = state.syllabus.find(function (x) { return x.id === bid; });
+              if (b) openTopicModal(b.subject, bid, cid);
+            } else if (action === "delete-chapter") {
+              const bid = target.getAttribute("data-book");
+              const cid = target.getAttribute("data-ch");
+              const b = state.syllabus.find(function (x) { return x.id === bid; });
+              const c = b && (b.chapters || []).find(function (x) { return x.id === cid; });
+              if (!b || !c) return;
+              openConfirm(
+                "Delete Chapter?",
+                "Remove \"" + c.name + "\" from " + b.title + "? Any past tests logged for this chapter will remain safe in Test Series.",
+                function () {
+                  b.chapters = (b.chapters || []).filter(function (x) { return x.id !== cid; });
+                  saveState();
+                  renderAll();
+                  showToast("Chapter deleted");
+                }
+              );
+            } else if (action === "open-book-modal") {
+              openBookModal("");
+            } else if (action === "edit-book") {
+              openBookModal(target.getAttribute("data-book"));
+            } else if (action === "delete-book") {
+              const bid = target.getAttribute("data-book");
+              const b = state.syllabus.find(function (x) { return x.id === bid; });
+              if (!b) return;
+              openConfirm(
+                "Delete Book?",
+                "Remove \"Class " + b.cls + ": " + b.title + "\" and all " + (b.chapters || []).length + " chapters inside it from your syllabus? Past tests remain safe in Test Series.",
+                function () {
+                  state.syllabus = state.syllabus.filter(function (x) { return x.id !== bid; });
+                  saveState();
+                  renderAll();
+                  showToast("Book deleted");
+                }
+              );
+            } else if (action === "set-test-subtab") {
+              activeTestSubTab = target.getAttribute("data-subtab");
+              document.querySelectorAll("[data-subtab]").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-subtab") === activeTestSubTab);
+              });
+              renderTests();
+            } else if (action === "open-mistake-modal") {
+              openMistakeModal(null);
+            } else if (action === "edit-mistake") {
+              openMistakeModal(target.getAttribute("data-id"));
+            } else if (action === "toggle-mistake") {
+              const id = target.getAttribute("data-id");
+              const m = state.mistakes.find(function (x) { return x.id === id; });
+              if (m) {
+                m.mastered = !m.mastered;
+                saveState();
+                renderMistakes();
+                showToast(m.mastered ? "Marked as Mastered!" : "Marked for Revision");
+              }
+            } else if (action === "delete-mistake") {
+              const id = target.getAttribute("data-id");
+              state.mistakes = state.mistakes.filter(function (m) { return m.id !== id; });
+              saveState();
+              renderMistakes();
+              showToast("Mistake removed");
+            } else if (action === "gen-code") {
+              const el = document.getElementById(target.getAttribute("data-target"));
+              if (el) el.value = "upsc-" + Math.floor(1000 + Math.random() * 9000);
+            } else if (action === "connect-sheet") {
+              connectSheetSync(target.getAttribute("data-url-input"), target.getAttribute("data-code-input"));
+            } else if (action === "disconnect-sheet") {
+              clearTimeout(syncDebounceTimer);
+              hasPendingCloudSave = false;
+              lastSyncedAt = "";
+              lastSyncError = "";
+              saveSyncCredentials("", "");
+              showToast("Disconnected from Google Sheets");
+            } else if (action === "push-sheet") {
+              pushCurrentStateToSheet(false);
+            } else if (action === "pull-sheet") {
+              pullFromSheet(false);
+            } else if (action === "copy-quick-link") {
+              copyQuickConnectLink();
+            } else if (action === "copy-backup") {
+              const compact = JSON.stringify(state);
+              const ta = document.getElementById("backup-text-area");
+              if (ta) { ta.value = compact; ta.focus(); ta.select(); }
+              copyTextToClipboard(compact, "Backup text copied!");
+            } else if (action === "restore-backup") {
+              const ta = document.getElementById("backup-text-area");
+              const raw = ta ? ta.value.trim() : "";
+              if (!raw) { showToast("Paste a JSON backup first."); return; }
+              try {
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.syllabus) || !Array.isArray(parsed.tests)) throw new Error("Invalid");
+                applyCloudData(parsed);
+                saveState();
+                closeModal("data-modal");
+                showToast("Data restored from backup text!");
+              } catch (err) {
+                showToast("Invalid backup text.");
+              }
+            } else if (action === "export-json") {
+              exportJSON();
+            } else if (action === "export-csv") {
+              exportTestsCSV();
+            } else if (action === "load-sample") {
+              closeModal("data-modal");
+              openConfirm("Load Sample Data?", "Replace current tracker data with sample tests & progress across all 4 subjects?", function () {
+                state = createSampleState(state.darkMode);
+                saveState();
+                renderAll();
+                showToast("Sample data loaded!");
+              });
+            } else if (action === "clear-all") {
+              closeModal("data-modal");
+              openConfirm("Reset to Blank Slate?", "Reset all tests, syllabus checkboxes, and mistakes across all 4 subjects?", function () {
+                state = createBlankState(state.darkMode);
+                saveState();
+                renderAll();
+                showToast("Reset to blank slate!");
+              });
+            } else if (action === "confirm-ok") {
+              closeModal("confirm-modal");
+              if (typeof confirmCallback === "function") {
+                const fn = confirmCallback;
+                confirmCallback = null;
+                fn();
+              }
+            } else if (action === "resolve-conflict") {
+              closeModal("conflict-modal");
+              if (!pendingConflict) return;
+              const choice = target.getAttribute("data-choice");
+              const cloudData = pendingConflict.cloudData;
+              pendingConflict = null;
+              if (choice === "cloud") {
+                applyCloudData(cloudData);
+                lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                updateSyncUI("cloud");
+                showToast("Loaded data from Google Sheets!");
+              } else {
+                pushCurrentStateToSheet(false);
+              }
+            }
+          });
+
+          // Change & Input Delegation
+          document.addEventListener("change", function (e) {
+            const el = e.target;
+            if (el.getAttribute("data-ch-check") === "1") {
+              const bid = el.getAttribute("data-book");
+              const cid = el.getAttribute("data-ch");
+              const key = el.getAttribute("data-key");
+              const b = state.syllabus.find(function (x) { return x.id === bid; });
+              const c = b && (b.chapters || []).find(function (x) { return x.id === cid; });
+              if (c) {
+                c[key] = el.checked;
+                saveState();
+                renderSyllabus();
+                showToast("Chapter progress saved");
+              }
+            } else if (el.id === "target-cutoff-input") {
+              state.targetCutoff = Math.min(95, Math.max(20, Number(el.value) || 60));
+              saveState();
+              renderAll();
+              showToast("Target cutoff set to " + state.targetCutoff + "%");
+            } else if (el.id === "trend-filter") {
+              renderDashboard();
+            } else if (el.id === "syl-class-filter") {
+              renderSyllabus();
+            } else if (el.id === "test-sort") {
+              renderTests();
+            } else if (el.id === "mistake-type-filter" || el.id === "mistake-status-filter") {
+              renderMistakes();
+            } else if (el.id === "t-subject") {
+              populateBooksForSubject("t-subject", "t-book", "t-chapter", "", "");
+            } else if (el.id === "t-book") {
+              populateChapters("t-book", "t-chapter", "");
+            } else if (el.id === "t-type") {
+              document.getElementById("t-total").value = el.value === "daily" ? 30 : 50;
+              recalcTest();
+            } else if (el.id === "ct-subject") {
+              populateBooksForSubject("ct-subject", "ct-book", null, "", "");
+            } else if (el.id === "m-subject") {
+              populateBooksForSubject("m-subject", "m-book", "m-chapter", "", "");
+            } else if (el.id === "m-book") {
+              populateChapters("m-book", "m-chapter", "");
+            } else if (el.id === "import-json-input") {
+              const file = el.files && el.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = function (ev) {
+                try {
+                  const parsed = JSON.parse(ev.target.result);
+                  if (!Array.isArray(parsed.syllabus) || !Array.isArray(parsed.tests)) throw new Error("Invalid");
+                  applyCloudData(parsed);
+                  saveState();
+                  closeModal("data-modal");
+                  showToast("JSON backup imported!");
+                } catch (err) {
+                  showToast("Invalid JSON backup file.");
+                }
+              };
+              reader.readAsText(file);
+              el.value = "";
+            }
+          });
+
+          document.addEventListener("input", function (e) {
+            const id = e.target.id;
+            if (id === "syl-search") renderSyllabus();
+            else if (id === "test-search") renderTests();
+            else if (id === "mistake-search") renderMistakes();
+            else if (id === "t-total" || id === "t-correct" || id === "t-wrong") recalcTest();
+          });
+
+          // Form Submissions
+          document.getElementById("test-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const id = document.getElementById("t-id").value;
+            const mistakes = Array.from(document.querySelectorAll("#t-mistakes-chips .tag-chip.selected")).map(function (el) {
+              return el.getAttribute("data-cat");
+            });
+            const record = {
+              id: id || ("t_" + Date.now()),
+              subject: document.getElementById("t-subject").value,
+              type: document.getElementById("t-type").value,
+              date: document.getElementById("t-date").value,
+              timeMins: Number(document.getElementById("t-time").value) || null,
+              title: document.getElementById("t-title").value.trim(),
+              bookId: document.getElementById("t-book").value,
+              chapterId: document.getElementById("t-chapter").value,
+              source: document.getElementById("t-source").value.trim(),
+              totalQs: Number(document.getElementById("t-total").value),
+              correct: Number(document.getElementById("t-correct").value),
+              wrong: Number(document.getElementById("t-wrong").value),
+              checklist: {
+                wrong: document.getElementById("rc-wrong").checked,
+                guess: document.getElementById("rc-guess").checked,
+                notes: document.getElementById("rc-notes").checked,
+                ncert: document.getElementById("rc-ncert").checked
+              },
+              mistakes: mistakes,
+              reviewStatus: document.getElementById("t-review-status").value,
+              notes: document.getElementById("t-notes").value.trim()
+            };
+
+            if (id) {
+              const idx = state.tests.findIndex(function (x) { return x.id === id; });
+              if (idx >= 0) state.tests[idx] = record;
+            } else {
+              state.tests.push(record);
+            }
+            saveState();
+            closeModal("test-modal");
+            renderAll();
+            showToast(id ? "Test updated & saved!" : "Test logged & saved!");
+          });
+
+          document.getElementById("topic-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const targetBookId = document.getElementById("ct-book").value;
+            const origBookId = document.getElementById("ct-orig-book").value;
+            const editChId = document.getElementById("ct-edit-ch").value;
+            const targetBook = state.syllabus.find(function (x) { return x.id === targetBookId; });
+            if (!targetBook) { showToast("Please select a book."); return; }
+
+            if (editChId && origBookId) {
+              const newName = document.getElementById("ct-name-single").value.trim();
+              if (!newName) { showToast("Chapter name cannot be empty."); return; }
+              const origBook = state.syllabus.find(function (x) { return x.id === origBookId; });
+              const ch = origBook && (origBook.chapters || []).find(function (c) { return c.id === editChId; });
+              if (!ch) return;
+              ch.name = newName;
+              if (origBookId !== targetBookId) {
+                origBook.chapters = origBook.chapters.filter(function (c) { return c.id !== editChId; });
+                targetBook.chapters = targetBook.chapters || [];
+                targetBook.chapters.push(ch);
+              }
+              collapsedBooks[targetBook.id] = false;
+              saveState();
+              closeModal("topic-modal");
+              renderAll();
+              showToast("Chapter updated!");
+            } else {
+              const lines = document.getElementById("ct-name-bulk").value
+                .split(/\r?\n/)
+                .map(function (s) { return s.trim(); })
+                .filter(Boolean);
+              if (!lines.length) { showToast("Enter at least one chapter name."); return; }
+              targetBook.chapters = targetBook.chapters || [];
+              const now = Date.now();
+              lines.forEach(function (name, idx) {
+                targetBook.chapters.push({
+                  id: targetBook.id + "_c_" + now + "_" + idx,
+                  name: name,
+                  r1: false, r2: false, r3: false, notes: false, pyqs: false
+                });
+              });
+              collapsedBooks[targetBook.id] = false;
+              saveState();
+              closeModal("topic-modal");
+              renderAll();
+              showToast(lines.length === 1 ? "Chapter added!" : (lines.length + " chapters added!"));
+            }
+          });
+
+          document.getElementById("book-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const id = document.getElementById("bk-id").value;
+            const subj = document.getElementById("bk-subject").value;
+            const cls = Number(document.getElementById("bk-cls").value) || 6;
+            const title = document.getElementById("bk-title").value.trim();
+            const highYield = document.getElementById("bk-hy").checked;
+            if (!title) { showToast("Book title is required."); return; }
+
+            const prefix = (SUBJECTS[subj] && SUBJECTS[subj].prefix) ? SUBJECTS[subj].prefix : "B";
+            const shortCode = prefix + "-" + cls;
+
+            if (id) {
+              const b = state.syllabus.find(function (x) { return x.id === id; });
+              if (b) {
+                b.subject = subj;
+                b.cls = cls;
+                b.title = title;
+                b.short = shortCode;
+                b.highYield = highYield;
+              }
+              saveState();
+              closeModal("book-modal");
+              renderAll();
+              showToast("Book updated!");
+            } else {
+              const newId = subj.slice(0, 1) + cls + "_" + Date.now();
+              const lines = document.getElementById("bk-chapters").value
+                .split(/\r?\n/)
+                .map(function (s) { return s.trim(); })
+                .filter(Boolean);
+              const chapters = lines.map(function (name, idx) {
+                return { id: newId + "_ch" + (idx + 1), name: name, r1: false, r2: false, r3: false, notes: false, pyqs: false };
+              });
+              state.syllabus.push({
+                id: newId,
+                subject: subj,
+                cls: cls,
+                title: title,
+                short: shortCode,
+                highYield: highYield,
+                chapters: chapters
+              });
+              collapsedBooks[newId] = false;
+              saveState();
+              closeModal("book-modal");
+              renderAll();
+              showToast("Book added!");
+            }
+          });
+
+          document.getElementById("mistake-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const id = document.getElementById("m-id").value;
+            const existing = id ? state.mistakes.find(function (x) { return x.id === id; }) : null;
+            const entry = {
+              id: id || ("m_" + Date.now()),
+              subject: document.getElementById("m-subject").value,
+              date: document.getElementById("m-date").value,
+              type: document.getElementById("m-type").value,
+              bookId: document.getElementById("m-book").value,
+              chapterId: document.getElementById("m-chapter").value,
+              question: document.getElementById("m-question").value.trim(),
+              fact: document.getElementById("m-fact").value.trim(),
+              mastered: existing ? !!existing.mastered : false
+            };
+            if (id) {
+              const idx = state.mistakes.findIndex(function (x) { return x.id === id; });
+              if (idx >= 0) state.mistakes[idx] = entry;
+            } else {
+              state.mistakes.unshift(entry);
+            }
+            saveState();
+            closeModal("mistake-modal");
+            renderMistakes();
+            showToast("Mistake saved!");
+          });
+
+          window.addEventListener("pagehide", function () {
+            if (hasPendingCloudSave && isSheetConnected() && navigator.sendBeacon) {
+              const payload = buildSyncPayload();
+              const blob = new Blob(
+                [JSON.stringify({ action: "save", code: activeSyncCode, data: payload, updatedAt: payload.updatedAt })],
+                { type: "text/plain;charset=utf-8" }
+              );
+              navigator.sendBeacon(activeSheetUrl, blob);
+              hasPendingCloudSave = false;
+            }
+          });
+
+          // Initial Render & Cloud Pull
+          applyTheme();
+          renderAll();
+          initSheetSyncOnBoot();
+        } catch (err) {
+          console.error("Tracker boot error:", err);
+          showToast("App recovered from startup error.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
